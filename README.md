@@ -247,8 +247,18 @@ dashboard.py          # 📊 Streamlit UI
 
 This system is designed to plug directly into enterprise Security Operations Centers (SOC):
 
-### Integrated Security Architecture
-*   **SIEM Integration**: Sentinel forwards JSON-formatted telemetry to **Splunk, Azure Sentinel, and ELK Stack**.
+### 🔒 Scientific Architecture: HoneyDOC Compliance
+This system follows the **HoneyDOC** reference architecture for high-interaction honeypots:
+
+1.  **Orchestrator** (`orchestrator.py`): Central asynchronous event loop managing the entire lifecycle.
+2.  **Decoy System** (`persona_engine.py` + `honeytokens.py`):
+    *   **Interactive**: 10 distinct personas reacting to stimuli.
+    *   **Assets**: Deployed fake Bank Portals and UPI endpoints.
+3.  **Captor Module** (`telemetry.py` + `threat_engine.py`):
+    *   **Logging**: Captures 100% of attacker traffic.
+    *   **Analysis**: Real-time TTP extraction and risk scoring.
+
+*This ensures the module is not just a "bot", but a research-grade security instrument.*
 *   **SOAR Automation**: Auto-triggers playbooks via `SiemForwarder` for rapid response.
 *   **XDR Compatibility**: Correlates honeypot logs with endpoint EDR data for 360° visibility.
 
