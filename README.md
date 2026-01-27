@@ -6,7 +6,7 @@ colorTo: blue
 sdk: docker
 pinned: false
 license: mit
-short_description: Autonomous AI Agent for Scam Detection & Intelligence Extraction
+short_description: AI Scam Honeypot - Detect & Extract Intelligence
 ---
 
 # 🍯 Scam Honeypot API
