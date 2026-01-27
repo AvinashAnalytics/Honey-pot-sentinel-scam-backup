@@ -386,6 +386,10 @@ class PersonaEngine:
         selected_persona["victim_profile"] = profile
         selected_persona["name"] = profile["name"]  # Ensure Name matches UPI/Bank details
         
+        # 🔥 Randomize Age for variety (e.g. 65 -> 62, 67)
+        base_age = selected_persona.get("age", 40)
+        selected_persona["age"] = base_age + random.randint(-4, 4)
+        
         return selected_persona
     
     async def generate_response(
