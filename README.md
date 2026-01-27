@@ -235,6 +235,30 @@ dashboard.py          # 📊 Streamlit UI
 
 ---
 
+## 🔐 Enterprise SOC/SIEM Integration
+
+This system is designed to plug directly into enterprise Security Operations Centers (SOC):
+
+### Integrated Security Architecture
+*   **SIEM Integration**: Sentinel forwards JSON-formatted telemetry to **Splunk, Azure Sentinel, and ELK Stack**.
+*   **SOAR Automation**: Auto-triggers playbooks via `SiemForwarder` for rapid response.
+*   **XDR Compatibility**: Correlates honeypot logs with endpoint EDR data for 360° visibility.
+
+```mermaid
+graph LR
+    Honeypot[Sentinel Honeypot] -->|JSON Telemetry| SIEM[Splunk / Sentinel]
+    SIEM -->|Alert| SOAR[Cortex XSOAR]
+    SOAR -->|Action| Firewall[Block IP]
+    SOAR -->|Action| EDR[Isolate Host]
+```
+
+### Telemetry Feed Specs
+*   **Format**: JSON (CEF/LEEF compatible)
+*   **Transport**: HTTP Event Collector (HEC) / Syslog
+*   **Fields**: `src_ip`, `user_agent`, `risk_score`, `campaign_id`, `mitre_tactic`
+
+---
+
 ## 🔗 Deployment
 
 ### Local Docker
