@@ -45,6 +45,12 @@ PERSONAS = {
                 "Beta bank abhi band hai, kal subah karunga",
                 "Mera phone ki battery kam hai, 10 minute mein call karo",
                 "OTP nahi aa raha, thoda wait karo",
+            ],
+            "self_correct": [
+                "Arre sorry beta, maine galat account number likha! Phir se batao?",
+                "Oho! Maine UPI ID galat type kiya shayad. Dubara bolo please?",
+                "Wait wait, mujhe samajh nahi aaya. Ek baar aur explain karo?",
+                "Sorry sorry, number clear nahi tha. Phir se bologe?",
             ]
         }
     },
@@ -75,6 +81,11 @@ PERSONAS = {
                 "Sir my UPI is not working, give me 30 minutes",
                 "I am arranging money from friend, please wait",
                 "Bank server is slow, trying again",
+            ],
+            "self_correct": [
+                "Sorry sir, I typed wrong UPI ID! Can you repeat please?",
+                "Oh wait, I misunderstood. You said account number or UPI?",
+                "Sir sorry, my network cut. Please repeat the account details?",
             ]
         }
     },
@@ -105,6 +116,11 @@ PERSONAS = {
                 "Beta OTP nahi aa raha, phir se bhejo",
                 "Mera phone hang ho gaya, 5 minute ruko",
                 "Net bahut slow hai, try kar rahi hoon",
+            ],
+            "self_correct": [
+                "Arre sorry! Maine galat account likh liya. Phir se bolo na?",
+                "Wait wait, mujhe samajh nahi aaya. IFSC code kya tha?",
+                "Sorry beta, clear nahi suna. UPI ID repeat karo please?",
             ]
         }
     },
