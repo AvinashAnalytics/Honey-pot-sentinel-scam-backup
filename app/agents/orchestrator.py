@@ -199,13 +199,17 @@ class HoneypotOrchestrator:
             
             # Calculate risk score
             if self.risk_scorer:
-                risk_score, risk_explanation = self.risk_scorer.calculate_risk_score(
+            # Calculate risk score
+            if self.risk_scorer:
+                risk_analysis = self.risk_scorer.calculate_risk_score(
                     message,
                     detection["scam_type"],
                     detection["confidence"],
                     merged_intel,
                     detection.get("matched_keywords", [])
                 )
+                risk_score = risk_analysis["total_score"]
+                risk_explanation = risk_analysis.get("explanation", [])
         
         # Step 10: Update conversation
         await self.conversation_manager.update(
@@ -267,9 +271,10 @@ class HoneypotOrchestrator:
             "threat_level": detection["threat_level"],
             "risk_score": risk_score,
             "risk_explanation": risk_explanation,
+            "explanation": risk_explanation,  # 🔥 Explainable AI
             "honeypot_response": {
                 "message": response_text,
-                "persona": persona.get("name", "Unknown"),
+                "persona": persona_name,
                 "language": persona.get("language", "hinglish")
             },
             "extracted_intelligence": {

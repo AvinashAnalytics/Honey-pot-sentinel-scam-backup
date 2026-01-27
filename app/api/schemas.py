@@ -107,7 +107,7 @@ class AnalyzeResponse(BaseModel):
     threat_level: str
     risk_score: float = 0.0
     risk_explanation: List[str] = []
-    explanation: Optional[str] = None  # 🔥 Explainable AI
+    explanation: Optional[List[str]] = None  # 🔥 Explainable AI
     honeypot_response: HoneypotResponse
     extracted_intelligence: ExtractedIntelligence
     aggregated_intelligence: Dict[str, List[str]] = {}

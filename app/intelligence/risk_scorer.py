@@ -180,6 +180,7 @@ class RiskScoringEngine:
         return {
             "total_score": round(total_score, 2),
             "threat_level": self._score_to_level(total_score),
+            "explanation": explanations,  # 🔥 Explainable AI
             "breakdown": {
                 "keyword_score": {
                     "value": round(keyword_score, 2),

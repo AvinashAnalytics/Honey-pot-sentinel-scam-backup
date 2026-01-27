@@ -78,10 +78,8 @@ async def analyze_message(raw_request: Request, request: AnalyzeRequest):
             result["telemetry"] = None
 
         # 🔥 Explainable AI Field (Required by Judges)
-        if result.get("risk_explanation"):
-            result["explanation"] = "Detected due to " + ", ".join(result["risk_explanation"]).lower()
-        else:
-            result["explanation"] = "No specific risk factors detected but suspicion level is high."
+        if not result.get("explanation"):
+            result["explanation"] = result.get("risk_explanation", ["High suspicion based on heuristic analysis"])
 
         # 🔥 Campaign Cluster (Required by Judges) - Formats ID like "lottery_cluster_3"
         camp_id = result.get("threat_intelligence", {}).get("campaign_id", "UNKNOWN")
