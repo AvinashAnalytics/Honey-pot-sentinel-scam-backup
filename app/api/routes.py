@@ -21,8 +21,7 @@ from app.api.schemas import (
     EnforcementReportRequest,
     UPIFreezeRequest,
     GUVIInputRequest,
-    GUVIOutputResponse,
-    GUVIFinalCallback
+    GUVIOutputResponse
 )
 from app.utils.guvi_handler import guvi_handler
 from app.utils.callback_client import guvi_callback
@@ -155,15 +154,16 @@ async def analyze_guvi_message(
         # Requirement: "Once system detects scam intent... send final result"
         # We trigger the callback automatically if detection is positive
         if response.scamDetected:
-            callback_payload = GUVIFinalCallback(
-                sessionId=request.sessionId,
-                scamDetected=response.scamDetected,
-                totalMessagesExchanged=response.engagementMetrics.totalMessagesExchanged,
-                extractedIntelligence=response.extractedIntelligence,
-                agentNotes=response.agentNotes
-            )
             # Run in background to not delay primary response
-            asyncio.create_task(guvi_callback.send_final_result(callback_payload))
+            asyncio.create_task(
+                guvi_callback.send_final_result(
+                    session_id=request.sessionId,
+                    scam_detected=response.scamDetected,
+                    total_messages=response.engagementMetrics.totalMessagesExchanged,
+                    extracted_intelligence=response.extractedIntelligence,
+                    agent_notes=response.agentNotes
+                )
+            )
             
         return response
         

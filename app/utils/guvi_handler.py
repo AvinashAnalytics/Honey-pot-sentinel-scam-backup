@@ -3,10 +3,22 @@
 # Description: Handler to translate between GUVI payloads and internal logic
 # ═══════════════════════════════════════════════════════════════════════════════
 
+"""
+🏆 GUVI HACKATHON COMPLIANCE MODULE
+
+This handler is the bridge between GUVI's session-based API format and our
+internal Multi-Agent Orchestrator. It ensures:
+ 1. Correct schema translation
+ 2. Multi-turn conversation tracking
+ 3. Proper intelligence extraction formatting
+ 4. Automatic final result callback
+"""
+
 from typing import Dict, Any, List
 from datetime import datetime
-from app.api.schemas import GUVIInputRequest, GUVIOutputResponse, GUVIMessage
+from app.api.schemas import GUVIInputRequest, GUVIOutputResponse, GUVIEngagementMetrics
 from app.agents.orchestrator import orchestrator
+
 
 class GUVIHandler:
     """
@@ -16,7 +28,13 @@ class GUVIHandler:
     @staticmethod
     async def process_guvi_message(request: GUVIInputRequest) -> GUVIOutputResponse:
         """
-        Processes a GUVI-formatted message through the orchestrator.
+        Processes a GUVI-formatted message through our orchestrator.
+        
+        Flow:
+        1. Extract sessionId and message text
+        2. Pass conversationHistory for multi-turn context
+        3. Route through Multi-Agent Orchestrator
+        4. Transform result to GUVI-compliant output
         """
         # 1. Extract core data
         session_id = request.sessionId
@@ -34,36 +52,53 @@ class GUVIHandler:
         conversation = result.get("conversation", {})
         msg_count = conversation.get("message_count", 1)
         
-        # Simple heuristic for engagement time (e.g., 2 mins per turn)
-        duration = msg_count * 120 
+        # Include conversation history count
+        history_count = len(request.conversationHistory or [])
+        total_messages = msg_count + history_count
+        
+        # Simple heuristic for engagement time (e.g., 30 secs per turn)
+        duration = total_messages * 30
         
         # 4. Filter Intelligence for GUVI format
-        # GUVI requires: bankAccounts, upiIds, phishingLinks
-        intel = result.get("extracted_intelligence", {})
+        # GUVI requires: bankAccounts, upiIds, phishingLinks, phoneNumbers, suspiciousKeywords
         aggregated_intel = result.get("aggregated_intelligence", {})
         
         guvi_intel = {
             "bankAccounts": aggregated_intel.get("bank_accounts", []),
             "upiIds": aggregated_intel.get("upi_ids", []),
-            "phishingLinks": aggregated_intel.get("urls", [])
+            "phishingLinks": aggregated_intel.get("urls", []),
+            "phoneNumbers": aggregated_intel.get("phone_numbers", []),
+            "suspiciousKeywords": aggregated_intel.get("keywords", [])
         }
         
         # 5. Extract Agent Notes (Reasoning)
-        # GUVI notes should be concise but professional
-        explanation = result.get("explanation", ["Analysis in progress"])
-        agent_notes = explanation[0] if isinstance(explanation, list) else str(explanation)
+        # Use explanation from risk scorer if available
+        explanation = result.get("explanation", [])
+        scam_type = result.get("scam_type", "unknown")
+        threat_level = result.get("threat_level", "low")
         
-        # 6. Build final GUVI response
+        if isinstance(explanation, list) and len(explanation) > 0:
+            agent_notes = f"{explanation[0]} | Scam Type: {scam_type} | Threat Level: {threat_level}"
+        else:
+            agent_notes = f"Detected {scam_type} with {threat_level} threat level."
+        
+        # 6. Get the honeypot's response to prove agentic engagement
+        honeypot_response = result.get("honeypot_response", {})
+        response_msg = honeypot_response.get("message", "") if isinstance(honeypot_response, dict) else ""
+        
+        # 7. Build final GUVI response
         return GUVIOutputResponse(
             status="success",
             scamDetected=result.get("is_scam", False),
-            engagementMetrics={
-                "engagementDurationSeconds": duration,
-                "totalMessagesExchanged": msg_count
-            },
+            engagementMetrics=GUVIEngagementMetrics(
+                engagementDurationSeconds=duration,
+                totalMessagesExchanged=total_messages
+            ),
             extractedIntelligence=guvi_intel,
-            agentNotes=agent_notes
+            agentNotes=agent_notes,
+            honeypotResponse=response_msg
         )
+
 
 # Global instance
 guvi_handler = GUVIHandler()

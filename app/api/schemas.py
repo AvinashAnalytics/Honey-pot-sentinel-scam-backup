@@ -214,6 +214,8 @@ class GUVIOutputResponse(BaseModel):
     engagementMetrics: GUVIEngagementMetrics
     extractedIntelligence: Dict[str, List[str]]
     agentNotes: str
+    # 🔥 Include honeypot's response to prove agentic engagement
+    honeypotResponse: Optional[str] = None
 
 class GUVIFinalCallback(BaseModel):
     """Mandatory final report payload for GUVI evaluation endpoint."""
