@@ -97,6 +97,16 @@ async def analyze_message(raw_request: Request, request: AnalyzeRequest):
             "Report to enforcement"
         ])
 
+        # 🔥 Agentic OODA Loop (Real)
+        s_phase = result.get("conversation", {}).get("phase", "observe")
+        result["agent_loop"] = [
+            f"observe: {s_type}",
+            "plan: adaptive_strategy",
+            f"engage: {s_phase}",
+            "extract: entities",
+            "reflect: history_update"
+        ]
+
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

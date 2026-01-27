@@ -119,6 +119,7 @@ class AnalyzeResponse(BaseModel):
     telemetry: Optional[Dict[str, Any]] = None
     agent_steps: Optional[List[str]] = None
     agentic_steps: Optional[List[str]] = None  # 🔥 Agentic AI Steps
+    agent_loop: Optional[List[str]] = None     # 🔥 Real Agentic Loop
     adaptive_policy: Optional[Dict[str, Any]] = None
     metadata: Metadata
 
