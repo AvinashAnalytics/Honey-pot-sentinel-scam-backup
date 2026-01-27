@@ -187,14 +187,20 @@ class GUVIMessage(BaseModel):
     """Mandatory message format from GUVI platform."""
     sender: str = Field(..., description="scammer or user")
     text: str = Field(..., description="Message content")
-    timestamp: str = Field(..., description="ISO-8601 format")
+    timestamp: Optional[str] = Field(None, description="ISO-8601 format")
+    
+    class Config:
+        extra = "allow"  # Allow extra fields from platform
 
 class GUVIInputRequest(BaseModel):
     """Mandatory input format for GUVI evaluation."""
     sessionId: str = Field(..., description="Unique session ID from platform")
     message: GUVIMessage
-    conversationHistory: List[GUVIMessage] = Field(default=[], description="Previous exchange history")
+    conversationHistory: Optional[List[GUVIMessage]] = Field(default=[], description="Previous exchange history")
     metadata: Optional[Dict[str, Any]] = Field(None, description="Metadata like channel/locale")
+    
+    class Config:
+        extra = "allow"  # Allow extra fields from platform
 
 class GUVIEngagementMetrics(BaseModel):
     """Metrics required by GUVI."""
