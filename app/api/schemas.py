@@ -179,6 +179,45 @@ class ConversationDetail(BaseModel):
     aggregated_intelligence: Dict[str, List[str]]
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# GUVI CHALLENGE MANDATORY SCHEMAS
+# ─────────────────────────────────────────────────────────────────────────────
+
+class GUVIMessage(BaseModel):
+    """Mandatory message format from GUVI platform."""
+    sender: str = Field(..., description="scammer or user")
+    text: str = Field(..., description="Message content")
+    timestamp: str = Field(..., description="ISO-8601 format")
+
+class GUVIInputRequest(BaseModel):
+    """Mandatory input format for GUVI evaluation."""
+    sessionId: str = Field(..., description="Unique session ID from platform")
+    message: GUVIMessage
+    conversationHistory: List[GUVIMessage] = Field(default=[], description="Previous exchange history")
+    metadata: Optional[Dict[str, Any]] = Field(None, description="Metadata like channel/locale")
+
+class GUVIEngagementMetrics(BaseModel):
+    """Metrics required by GUVI."""
+    engagementDurationSeconds: int
+    totalMessagesExchanged: int
+
+class GUVIOutputResponse(BaseModel):
+    """Mandatory response format for GUVI evaluation."""
+    status: str = "success"
+    scamDetected: bool
+    engagementMetrics: GUVIEngagementMetrics
+    extractedIntelligence: Dict[str, List[str]]
+    agentNotes: str
+
+class GUVIFinalCallback(BaseModel):
+    """Mandatory final report payload for GUVI evaluation endpoint."""
+    sessionId: str
+    scamDetected: bool
+    totalMessagesExchanged: int
+    extractedIntelligence: Dict[str, List[str]]
+    agentNotes: str
+
+
 __all__ = [
     "AnalyzeRequest",
     "AnalyzeResponse",
@@ -188,5 +227,8 @@ __all__ = [
     "HealthResponse",
     "ConversationDetail",
     "EnforcementReportRequest",
-    "UPIFreezeRequest"
+    "UPIFreezeRequest",
+    "GUVIInputRequest",
+    "GUVIOutputResponse",
+    "GUVIFinalCallback"
 ]

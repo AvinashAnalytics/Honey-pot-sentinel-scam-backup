@@ -26,7 +26,7 @@ import os
 
 from app.config import settings
 from app.agents.orchestrator import orchestrator
-from app.api.routes import api_router, enforcement_router
+from app.api.routes import api_router, enforcement_router, guvi_router
 from app.utils.logger import setup_logging
 
 
@@ -226,6 +226,7 @@ async def api_info():
             "protection_advice": "/api/v1/enforcement/protection-advice (GET)",
             "awareness_message": "/api/v1/enforcement/awareness-message (GET)",
             "siem_export": "/api/v1/intelligence/siem-export (GET)",
+            "guvi_analyze": "/api/guvi/analyze (POST) [GUVI CHALLENGE]",
             "docs": "/docs"
         }
     }
@@ -253,6 +254,7 @@ async def health_check():
 
 app.include_router(api_router)
 app.include_router(enforcement_router)
+app.include_router(guvi_router)
 
 # 🔥 DECOY SYSTEM (REAL HONEYPOT ASSETS)
 from app.decoys.fake_endpoints import router as decoy_router

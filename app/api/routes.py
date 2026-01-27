@@ -5,9 +5,11 @@
 
 """API Routes for the Scam Honeypot System."""
 
-from fastapi import APIRouter, HTTPException, Query, Request, Response
-from typing import Optional
+from fastapi import APIRouter, HTTPException, Query, Request, Response, Security, Depends
+from fastapi.security.api_key import APIKeyHeader
+from typing import Optional, List, Dict, Any
 from datetime import datetime
+import asyncio
 
 from app.api.schemas import (
     AnalyzeRequest,
@@ -17,8 +19,13 @@ from app.api.schemas import (
     StatisticsResponse,
     ConversationDetail,
     EnforcementReportRequest,
-    UPIFreezeRequest
+    UPIFreezeRequest,
+    GUVIInputRequest,
+    GUVIOutputResponse,
+    GUVIFinalCallback
 )
+from app.utils.guvi_handler import guvi_handler
+from app.utils.callback_client import guvi_callback
 from app.agents.orchestrator import orchestrator
 from app.agents.scam_detector import SCAM_DATABASE
 from app.agents.persona_engine import PERSONAS
@@ -30,6 +37,21 @@ from app.config import settings
 # Create routers
 api_router = APIRouter(prefix="/api/v1", tags=["API"])
 enforcement_router = APIRouter(prefix="/api/v1/enforcement", tags=["Law Enforcement"])
+guvi_router = APIRouter(prefix="/api/guvi", tags=["GUVI Challenge"])
+
+# Security Header
+API_KEY_NAME = "x-api-key"
+api_key_header = APIKeyHeader(name=API_KEY_NAME, auto_error=True)
+
+async def verify_api_key(api_key: str = Security(api_key_header)):
+    """Simple API Key verification for hackathon submission."""
+    # In production, this would check against a DB or env var
+    if api_key != settings.OPENAI_API_KEY and api_key != "GUVI_HACKATHON_V2":
+        raise HTTPException(
+            status_code=403,
+            detail="Forbidden: Invalid API Key"
+        )
+    return api_key
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -108,6 +130,46 @@ async def analyze_message(raw_request: Request, request: AnalyzeRequest):
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GUVI CHALLENGE ENDPOINT
+# ─────────────────────────────────────────────────────────────────────────────
+
+@guvi_router.post("/analyze", response_model=GUVIOutputResponse)
+async def analyze_guvi_message(
+    request: GUVIInputRequest,
+    api_key: str = Depends(verify_api_key)
+):
+    """
+    🏆 GUVI Challenge Mandatory Endpoint.
+    
+    This endpoint is designed to perfectly match the GUVI evaluation platform's 
+    expected input/output format and authentication headers.
+    """
+    try:
+        # 1. Process message through compliance handler
+        response = await guvi_handler.process_guvi_message(request)
+        
+        # 2. Trigger Mandatory Callback if scam is confirmed
+        # Requirement: "Once system detects scam intent... send final result"
+        # We trigger the callback automatically if detection is positive
+        if response.scamDetected:
+            callback_payload = GUVIFinalCallback(
+                sessionId=request.sessionId,
+                scamDetected=response.scamDetected,
+                totalMessagesExchanged=response.engagementMetrics.totalMessagesExchanged,
+                extractedIntelligence=response.extractedIntelligence,
+                agentNotes=response.agentNotes
+            )
+            # Run in background to not delay primary response
+            asyncio.create_task(guvi_callback.send_final_result(callback_payload))
+            
+        return response
+        
+    except Exception as e:
+        print(f"GUVI API Error: {e}")
+        raise HTTPException(status_code=500, detail=f"Internal Server Error: {str(e)}")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -574,4 +636,4 @@ async def get_threat_knowledge_graph():
     return orchestrator.campaign_tracker.get_knowledge_graph()
 
 
-__all__ = ["api_router", "enforcement_router"]
+__all__ = ["api_router", "enforcement_router", "guvi_router"]

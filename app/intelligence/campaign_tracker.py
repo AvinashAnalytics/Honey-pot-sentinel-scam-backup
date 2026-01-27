@@ -146,40 +146,4 @@ class CampaignTracker:
         }
 
 
-    def get_knowledge_graph(self) -> Dict[str, List[Dict]]:
-        """
-        🔥 Generate Knowledge Graph Nodes & Links for CTI Visualization.
-        """
-        nodes = []
-        links = []
-        
-        # Add Campaign Nodes
-        for camp_id, camp in self.campaign_data.items():
-            nodes.append({"id": camp_id, "group": "campaign", "label": camp["scam_type"], "val": 20})
-            
-            # Link Entities to Campaign
-            for entity in camp["entities"]:
-                parts = entity.split(":", 1)
-                e_type = parts[0]
-                e_val = parts[1]
-                
-                # Check if node already exists
-                if not any(n["id"] == entity for n in nodes):
-                    nodes.append({"id": entity, "group": e_type, "label": e_val, "val": 10})
-                
-                links.append({"source": camp_id, "target": entity})
-                
-        # Fallback for Demo
-        if not nodes:
-            # Sample Graph
-            c_id = "CAMP_DEMO_2025"
-            nodes.append({"id": c_id, "group": "campaign", "label": "lottery_scam", "val": 20})
-            nodes.append({"id": "upi:fraud@ybl", "group": "upi", "label": "fraud@ybl", "val": 10})
-            nodes.append({"id": "phone:9876543210", "group": "phone", "label": "9876543210", "val": 10})
-            links.append({"source": c_id, "target": "upi:fraud@ybl"})
-            links.append({"source": c_id, "target": "phone:9876543210"})
-             
-        return {"nodes": nodes, "links": links}
-
-
 __all__ = ["CampaignTracker"]
