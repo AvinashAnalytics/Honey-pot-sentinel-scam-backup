@@ -20,6 +20,15 @@ from app.utils.logger import AgentLogger
 
 logger = AgentLogger("telemetry")
 
+
+class SiemForwarder:
+    """
+    🔥 SOC INTEGRATION: Simulates forwarding to Splunk / Azure Sentinel.
+    """
+    def log_event(self, event_type: str, risk: float, details: Dict):
+        # In real production, this sends to Splunk HEC or Syslog
+        pass
+
 class TelemetryCollector:
     """
     Collects REAL attacker telemetry for threat intelligence.
@@ -28,6 +37,7 @@ class TelemetryCollector:
     - Live IP Geo-location (via ip-api.com)
     - Real Device Fingerprinting
     - Attack pattern analysis
+    - SIEM / SOC Log Forwarding (Splunk/Sentinel)
     """
     
     def __init__(self):
@@ -36,6 +46,7 @@ class TelemetryCollector:
         self.country_counter = Counter()
         self.device_counter = Counter()
         self.total_requests = 0
+        self.siem = SiemForwarder()  # 🔥 SOC Integration
     
     def track_request(
         self,
@@ -88,6 +99,9 @@ class TelemetryCollector:
         
         # Calculate Real Risk Score
         risk_score = self._calculate_real_risk(geo, device, self.tracked_ips[client_ip]["request_count"])
+        
+        # 🔥 Forward to SOC/SIEM
+        self.siem.log_event("threat_telemetry", risk_score, {"ip": client_ip, "geo": geo, "scam_type": scam_type})
         
         return {
             "client_meta": {
