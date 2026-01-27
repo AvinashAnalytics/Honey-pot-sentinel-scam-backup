@@ -112,6 +112,7 @@ class AnalyzeResponse(BaseModel):
     extracted_intelligence: ExtractedIntelligence
     aggregated_intelligence: Dict[str, List[str]] = {}
     threat_intelligence: Dict[str, Any] = {}
+    campaign_cluster: Optional[str] = None  # 🔥 Campaign Clustering
     conversation: ConversationStrategy
     analysis: AnalysisDetails
     enforcement_actions: List[EnforcementAction] = []

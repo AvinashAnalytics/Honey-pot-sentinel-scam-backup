@@ -82,6 +82,11 @@ async def analyze_message(raw_request: Request, request: AnalyzeRequest):
         else:
             result["explanation"] = "No specific risk factors detected but suspicion level is high."
 
+        # 🔥 Campaign Cluster (Required by Judges) - Formats ID like "lottery_cluster_3"
+        camp_id = result.get("threat_intelligence", {}).get("campaign_id", "UNKNOWN")
+        s_type = result.get("scam_type", "general").replace("_scam", "")
+        result["campaign_cluster"] = f"{s_type}_cluster_{camp_id.replace('CAMP_', '')}"
+
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
