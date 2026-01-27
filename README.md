@@ -105,6 +105,7 @@ Open [http://localhost:8000/docs](http://localhost:8000/docs) and try:
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
+| `/api/guvi/analyze` | POST | 🏆 **GUVI Challenge Endpoint** (with x-api-key) |
 | `/api/v1/analyze` | POST | 🔥 Main: Analyze message & get honeypot response |
 | `/api/v1/scam-types` | GET | List all 10 scam types |
 | `/api/v1/personas` | GET | List all 10 personas |
@@ -112,10 +113,95 @@ Open [http://localhost:8000/docs](http://localhost:8000/docs) and try:
 | `/api/v1/evaluation` | GET | 📊 Model performance metrics |
 | `/api/v1/campaigns` | GET | View scam campaigns |
 | `/api/v1/threat-campaigns` | GET | 🔥 Government-grade threat intelligence feed |
-| `/api/v1/engagement-metrics` | GET | Honeypot engagement statistics |
-| `/api/v1/scammer-profiles` | GET | Behavioral threat actor profiles |
 | `/api/v1/enforcement/report` | POST | File Cyber Police report |
-| `/api/v1/enforcement/recommend-upi-action` | POST | Cyber Cell Action Recommendation |
+
+---
+
+## 🔐 API Authentication
+
+All `/api/guvi/*` endpoints require the `x-api-key` header:
+
+```bash
+curl -X POST "https://your-space.hf.space/api/guvi/analyze" \
+  -H "x-api-key: YOUR_SECRET_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"sessionId":"test123","message":{"sender":"scammer","text":"Your account blocked!"}}'
+```
+
+**Setting the API Key:**
+- Set `GUVI_API_KEY` environment variable in HF Spaces Secrets
+- Default fallback key: `GUVI_HACKATHON_V2`
+
+---
+
+## 🏆 GUVI Challenge Endpoint
+
+### Request Format (Input)
+
+```json
+{
+  "sessionId": "abc123-session-id",
+  "message": {
+    "sender": "scammer",
+    "text": "Your bank account will be blocked. Verify now!",
+    "timestamp": "2026-01-21T10:15:30Z"
+  },
+  "conversationHistory": [],
+  "metadata": {
+    "channel": "SMS",
+    "language": "English",
+    "locale": "IN"
+  }
+}
+```
+
+### Response Format (Output)
+
+```json
+{
+  "status": "success",
+  "scamDetected": true,
+  "engagementMetrics": {
+    "engagementDurationSeconds": 420,
+    "totalMessagesExchanged": 18
+  },
+  "extractedIntelligence": {
+    "bankAccounts": ["XXXX-XXXX-XXXX"],
+    "upiIds": ["scammer@upi"],
+    "phishingLinks": ["http://malicious.example"],
+    "phoneNumbers": ["+91XXXXXXXXXX"],
+    "suspiciousKeywords": ["urgent", "verify now"]
+  },
+  "agentNotes": "Scammer used urgency tactics and payment redirection",
+  "honeypotResponse": "Haan ji, kahan bhejun paisa?"
+}
+```
+
+---
+
+## 📞 Mandatory GUVI Callback
+
+When scam is detected, system automatically sends result to GUVI:
+
+**Endpoint:** `POST https://hackathon.guvi.in/api/updateHoneyPotFinalResult`
+
+```json
+{
+  "sessionId": "abc123-session-id",
+  "scamDetected": true,
+  "totalMessagesExchanged": 18,
+  "extractedIntelligence": {
+    "bankAccounts": [...],
+    "upiIds": [...],
+    "phishingLinks": [...],
+    "phoneNumbers": [...],
+    "suspiciousKeywords": [...]
+  },
+  "agentNotes": "Summary of scammer behavior"
+}
+```
+
+**Trigger:** Automatically sent when `scamDetected = true`
 
 ---
 
