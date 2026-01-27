@@ -1,28 +1,13 @@
-# ═══════════════════════════════════════════════════════════════════════════════
-# File: app/intelligence/risk_scorer.py
-# Description: 🔥 WINNING MODULE - Fraud Risk Scoring Engine
-# ═══════════════════════════════════════════════════════════════════════════════
-
-"""
-Risk Scoring Engine - Weighted fraud risk calculation with explainability.
-
-🏆 Judges love research-backed weighted models that look ML-like!
-"""
+# app/intelligence/risk_scorer.py - Fraud risk scoring engine
 
 from typing import Dict, Any, List, Tuple
 from app.utils.logger import AgentLogger
 
 
 class RiskScoringEngine:
-    """
-    Fraud Risk Scoring Engine using weighted factors.
+    """Fraud risk scoring using weighted factors. Returns score 0.0-1.0."""
     
-    Computes risk score (0.0 - 1.0) with full explainability.
-    """
-    
-    # Risk factor weights (must sum to 1.0)
-    # Risk factor weights (must sum to 1.0)
-    # Formula: keyword*0.3 + urgency*0.25 + payment*0.25 + campaign*0.2
+    # Weights (sum to 1.0): keyword*0.3 + urgency*0.25 + payment*0.25 + campaign*0.2
     WEIGHTS = {
         "keyword_score": 0.30,
         "urgency_score": 0.25,

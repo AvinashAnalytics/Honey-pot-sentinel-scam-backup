@@ -1,19 +1,4 @@
-# ═══════════════════════════════════════════════════════════════════════════════
-#                    SCAM HONEYPOT API - INDIA AI BUILDATHON 2025
-#                         Enterprise Edition v2.0
-# ═══════════════════════════════════════════════════════════════════════════════
-
-"""
-🍯 Scam Honeypot API - Main FastAPI Application
-
-An Agentic AI Honeypot that:
-- Traps scammers using believable personas
-- Extracts actionable intelligence (UPI, phones, accounts)
-- Clusters fraud campaigns for threat intelligence
-- Simulates law enforcement reporting
-
-Built for India AI Impact Buildathon 2025
-"""
+# app/main.py - FastAPI Application Entry Point
 
 from contextlib import asynccontextmanager
 from datetime import datetime
@@ -22,24 +7,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
 import time
-import os
 
 from app.config import settings
 from app.agents.orchestrator import orchestrator
 from app.api.routes import api_router, enforcement_router, guvi_router
 from app.utils.logger import setup_logging
 
-
-# Setup logging
 setup_logging()
-
-# Setup templates
 templates = Jinja2Templates(directory="app/templates")
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# LIFESPAN CONTEXT MANAGER
-# ─────────────────────────────────────────────────────────────────────────────
 
 BANNER = """
     ██╗  ██╗ ██████╗ ███╗   ██╗███████╗██╗   ██╗██████╗  ██████╗ ████████╗
@@ -48,88 +23,30 @@ BANNER = """
     ██╔══██║██║   ██║██║╚██╗██║██╔══╝    ╚██╔╝  ██╔═══╝ ██║   ██║   ██║   
     ██║  ██║╚██████╔╝██║ ╚████║███████╗   ██║   ██║     ╚██████╔╝   ██║   
     ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚══════╝   ╚═╝   ╚═╝      ╚═════╝    ╚═╝   
-
-                    🍯 Agentic AI Scam Honeypot System
-                    
-    ╔═══════════════════════════════════════════════════════════════════╗
-    ║                                                                   ║
-    ║   🎯 MISSION: Turn the tables on scammers using AI               ║
-    ║                                                                   ║
-    ║   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ║
-    ║   │  🎭 PERSONAS    │  │  🔍 DETECTION   │  │  🧠 INTEL       │  ║
-    ║   │  10 Realistic   │  │  10 Scam Types  │  │  UPI/Phone/Bank │  ║
-    ║   │  Indian Victims │  │  Hybrid AI+ML   │  │  Extraction     │  ║
-    ║   └─────────────────┘  └─────────────────┘  └─────────────────┘  ║
-    ║                                                                   ║
-    ║   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ║
-    ║   │  📊 RISK        │  │  🔗 CAMPAIGNS   │  │  🚔 REPORTING   │  ║
-    ║   │  Scoring with   │  │  Threat Intel   │  │  Law Enforce    │  ║
-    ║   │  Explainability │  │  Clustering     │  │  Integration    │  ║
-    ║   └─────────────────┘  └─────────────────┘  └─────────────────┘  ║
-    ║                                                                   ║
-    ╠═══════════════════════════════════════════════════════════════════╣
-    ║         🏆 INDIA AI IMPACT BUILDATHON 2026                ║
-    ╚═══════════════════════════════════════════════════════════════════╝
-    
-    Author  : AVINASH RAI
-    GITHUB  : https://github.com/AvinashAnalytics/
-    License : MIT
-    Python  : 3.10+
+                    🍯 Scam Honeypot System
 """
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Application lifespan handler."""
+    """Initialize and cleanup application resources."""
     print(BANNER)
-    print("🍯 Starting Scam Honeypot API...")
+    print("Starting API...")
     await orchestrator.initialize()
-    print("✅ Honeypot system initialized")
-    
+    print("System initialized")
     yield
-    
-    # Shutdown
-    print("🛑 Shutting down Scam Honeypot API...")
+    print("Shutting down...")
     await orchestrator.shutdown()
-    print("✅ Shutdown complete")
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# FASTAPI APPLICATION
-# ─────────────────────────────────────────────────────────────────────────────
 
 app = FastAPI(
-    title="🍯 Scam Honeypot API",
-    description="""
-## Agentic AI Honeypot for Scam Detection & Intelligence Extraction
-
-### 🎯 India AI Impact Buildathon 2025
-
-An enterprise-grade system that:
-- **Traps scammers** using 10 realistic personas
-- **Detects 10 scam types** with hybrid LLM + keyword detection
-- **Extracts intelligence** (UPI, phones, bank accounts, URLs)
-- **Generates threat intelligence** (campaigns, IOCs, TTPs)
-- **Computes risk scores** with explainability
-- **Simulates law enforcement** reporting (Cyber Police, UPI freeze)
-
-### 🏆 Winning Features
-- Adaptive Strategy Agent (True AI behavior)
-- Campaign Clustering (Enterprise security)
-- Risk Scoring Model (Research-backed)
-- Law Enforcement Integration (Real-world ready)
-    """,
+    title="Scam Honeypot API",
+    description="AI-powered honeypot for scam detection and intelligence extraction",
     version=settings.VERSION,
     docs_url="/docs",
     redoc_url="/redoc",
     lifespan=lifespan
 )
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# MIDDLEWARE
-# ─────────────────────────────────────────────────────────────────────────────
-
-# CORS
+# CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -138,99 +55,48 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-# Request timing middleware
 @app.middleware("http")
 async def add_process_time_header(request: Request, call_next):
+    """Add processing time to response headers."""
     start_time = time.time()
     response = await call_next(request)
     process_time = time.time() - start_time
     response.headers["X-Process-Time"] = str(round(process_time * 1000, 2))
     return response
 
-
 @app.get("/favicon.ico", include_in_schema=False)
 async def favicon():
-    """Return honey emoji as favicon."""
-    return Response(
-        content="\U0001F36F", 
-        media_type="image/x-icon"
-    )
-
+    return Response(content="\U0001F36F", media_type="image/x-icon")
 
 @app.get("/apple-touch-icon{path:path}.png", include_in_schema=False)
 async def apple_touch_icon():
-    """Handle apple touch icon requests to avoid 404s."""
-    return Response(
-        content="\U0001F36F", 
-        media_type="image/png"
-    )
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# CORE ENDPOINTS
-# ─────────────────────────────────────────────────────────────────────────────
+    return Response(content="\U0001F36F", media_type="image/png")
 
 @app.get("/", response_class=HTMLResponse, tags=["Info"])
 async def root(request: Request):
-    """Hacker-themed landing page with ASCII banner."""
+    """Landing page."""
     return templates.TemplateResponse(
         "index.html", 
         {"request": request, "banner": BANNER, "version": settings.VERSION}
     )
 
-
 @app.get("/api/v1/info", tags=["Info"])
 async def api_info():
-    """Root endpoint with API information in JSON format."""
+    """API information endpoint."""
     return {
-        "banner": BANNER,
-        "message": "🍯 Scam Honeypot API",
-        "description": "Agentic AI Honeypot for Scam Detection & Intelligence Extraction",
+        "message": "Scam Honeypot API",
         "version": settings.VERSION,
-        "buildathon": "India AI Impact Buildathon 2025",
-        "ai_engine": {
-            "architecture": "Multi-Agent Orchestrator",
-            "agents": ["ScamDetector", "PersonaEngine", "IntelExtractor", "AdaptiveStrategy", "ThreatEngine", "RiskScorer"],
-            "detection_methods": ["keyword_matching", "heuristic_scoring", "llm_classification"],
-            "risk_model": "ensemble_weighted_scoring_v1"
-        },
-        "explainability": {
-            "method": "Keyword density + risk heuristics + threat intelligence",
-            "transparency": True,
-            "output_format": "Human-readable risk explanations in JSON"
-        },
-        "national_use_case": [
-            "Cyber Crime Cell Intelligence Feed",
-            "UPI Fraud Prevention via NPCI Integration",
-            "TRAI Scam Call Monitoring",
-            "RBI Fraud Pipeline Integration"
-        ],
-        "features": [
-            "10 scam types detection",
-            "10 believable personas",
-            "Threat intelligence clustering",
-            "Risk scoring with explainability",
-            "Autonomous Multi-Agent Simulation",
-            "DPDP Act 2023 Compliance (Sandbox Mode)",
-            "Victim Protection & Public Awareness Bot",
-            "SOC SIEM Integration (JSONL Export)"
-        ],
+        "agents": ["ScamDetector", "PersonaEngine", "IntelExtractor", "AdaptiveStrategy", "ThreatEngine", "RiskScorer"],
         "endpoints": {
-            "analyze": "/api/v1/analyze (POST)",
-            "scam_types": "/api/v1/scam-types (GET)",
-            "personas": "/api/v1/personas (GET)",
-            "stats": "/api/v1/stats (GET)",
-            "campaigns": "/api/v1/campaigns (GET)",
-            "recommend_upi_action": "/api/v1/enforcement/recommend-upi-action (POST)",
-            "protection_advice": "/api/v1/enforcement/protection-advice (GET)",
-            "awareness_message": "/api/v1/enforcement/awareness-message (GET)",
-            "siem_export": "/api/v1/intelligence/siem-export (GET)",
-            "guvi_analyze": "/api/guvi/analyze (POST) [GUVI CHALLENGE]",
+            "analyze": "/api/v1/analyze",
+            "guvi_analyze": "/api/guvi/analyze",
+            "scam_types": "/api/v1/scam-types",
+            "personas": "/api/v1/personas",
+            "stats": "/api/v1/stats",
+            "campaigns": "/api/v1/campaigns",
             "docs": "/docs"
         }
     }
-
 
 @app.get("/health", tags=["Health"])
 async def health_check():
@@ -239,54 +105,25 @@ async def health_check():
         "status": "healthy",
         "timestamp": datetime.utcnow().isoformat(),
         "version": settings.VERSION,
-        "llm_available": orchestrator.llm_client.is_available if orchestrator.llm_client else False,
-        "features": {
-            "threat_intelligence": settings.ENABLE_THREAT_INTELLIGENCE,
-            "law_enforcement": settings.ENABLE_LAW_ENFORCEMENT_API,
-            "llm_detection": settings.ENABLE_LLM_DETECTION
-        }
+        "llm_available": orchestrator.llm_client.is_available if orchestrator.llm_client else False
     }
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# INCLUDE ROUTERS
-# ─────────────────────────────────────────────────────────────────────────────
-
+# Register routers
 app.include_router(api_router)
 app.include_router(enforcement_router)
 app.include_router(guvi_router)
 
-# 🔥 DECOY SYSTEM (REAL HONEYPOT ASSETS)
 from app.decoys.fake_endpoints import router as decoy_router
 app.include_router(decoy_router)
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# ERROR HANDLERS
-# ─────────────────────────────────────────────────────────────────────────────
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     """Global exception handler."""
     return JSONResponse(
         status_code=500,
-        content={
-            "status": "error",
-            "message": str(exc),
-            "path": str(request.url)
-        }
+        content={"status": "error", "message": str(exc), "path": str(request.url)}
     )
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# RUN APPLICATION
-# ─────────────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(
-        "app.main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=True
-    )
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)

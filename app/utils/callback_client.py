@@ -1,37 +1,16 @@
-# ═══════════════════════════════════════════════════════════════════════════════
-# File: app/utils/callback_client.py
-# Description: Client for mandatory GUVI final result reporting
-# ═══════════════════════════════════════════════════════════════════════════════
-
-"""
-🏆 GUVI MANDATORY CALLBACK CLIENT
-
-This module handles the automatic reporting of final intelligence results
-to the GUVI evaluation endpoint. Per the hackathon requirements, this callback
-is MANDATORY for scoring.
-
-Endpoint: POST https://hackathon.guvi.in/api/updateHoneyPotFinalResult
-"""
+# app/utils/callback_client.py - GUVI final result callback
 
 import httpx
-import asyncio
-from typing import Dict, Any, List
+from typing import Dict, List
 from tenacity import retry, stop_after_attempt, wait_exponential
-
 from app.utils.logger import AgentLogger
 
 logger = AgentLogger("callback_client")
-
 GUVI_CALLBACK_URL = "https://hackathon.guvi.in/api/updateHoneyPotFinalResult"
 
 
 class GUVIMandatoryCallback:
-    """
-    Handles the mandatory reporting of intelligence to GUVI.
-    
-    Per the challenge spec, this callback is required for scoring and must be
-    sent after scam detection and intelligence extraction are complete.
-    """
+    """Handles mandatory reporting of intelligence to GUVI evaluation endpoint."""
     
     @retry(
         stop=stop_after_attempt(5),
@@ -47,21 +26,20 @@ class GUVIMandatoryCallback:
         agent_notes: str
     ) -> bool:
         """
-        Sends the mandatory final result payload to GUVI.
+        Send final result payload to GUVI.
         
         Args:
-            session_id: The GUVI session ID
+            session_id: GUVI session ID
             scam_detected: Whether scam was detected
-            total_messages: Total messages exchanged in conversation
+            total_messages: Total messages exchanged
             extracted_intelligence: Dict with bankAccounts, upiIds, etc.
             agent_notes: Summary of agent reasoning
             
         Returns:
             True if callback succeeded, False otherwise
         """
-        logger.info("Initiating mandatory result callback to GUVI", session_id=session_id)
+        logger.info("Sending callback to GUVI", session_id=session_id)
         
-        # Build payload per GUVI spec
         payload = {
             "sessionId": session_id,
             "scamDetected": scam_detected,
@@ -82,12 +60,7 @@ class GUVIMandatoryCallback:
                     logger.info("GUVI callback successful", session_id=session_id)
                     return True
                 else:
-                    logger.error(
-                        "GUVI callback failed", 
-                        status=response.status_code, 
-                        error=response.text,
-                        session_id=session_id
-                    )
+                    logger.error("GUVI callback failed", status=response.status_code, session_id=session_id)
                     return False
                     
         except Exception as e:
@@ -95,5 +68,4 @@ class GUVIMandatoryCallback:
             return False
 
 
-# Global instance
 guvi_callback = GUVIMandatoryCallback()
