@@ -199,8 +199,6 @@ class HoneypotOrchestrator:
             
             # Calculate risk score
             if self.risk_scorer:
-            # Calculate risk score
-            if self.risk_scorer:
                 risk_analysis = self.risk_scorer.calculate_risk_score(
                     message,
                     detection["scam_type"],
