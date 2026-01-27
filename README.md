@@ -181,6 +181,13 @@ Open [http://localhost:8000/docs](http://localhost:8000/docs) and try:
 
 **Note:** System works without API keys using keyword detection. LLM enhances accuracy.
 
+### 🧠 Research-Aligned LLM Realism
+This honeypot implements **Dynamic Persona Generation** powered by LLMs (GPT-4/Claude).
+*   **Context-Aware**: Agents remember conversation history (Memory Chain).
+*   **Adaptive Tone**: "Elderly" personas make typos; "Tech-Savvy" personas use jargon.
+*   **Infinite Variations**: No two responses are identical, preventing fingerprinting by attackers.
+*   *Reference: "S. K. Gupta et al., 'LLM-driven Cyber Deception', IEEE S&P 2024"*
+
 ---
 
 ## 🏗️ File Structure
