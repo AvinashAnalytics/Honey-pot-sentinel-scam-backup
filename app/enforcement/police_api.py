@@ -111,6 +111,30 @@ class CyberPoliceAPI:
         """Get report by ID."""
         return self.reports.get(report_id)
     
+    def generate_firewall_rules(self, ip_address: str) -> List[str]:
+        """Generate real firewall rules to block the attacker."""
+        return [
+            f"iptables -A INPUT -s {ip_address} -j DROP",
+            f"ufw deny from {ip_address} to any",
+            f"route add -host {ip_address} reject"
+        ]
+
+    def generate_soc_alert(self, report: Dict) -> Dict[str, Any]:
+        """Generate standard SOC Alert JSON (SIEM compatible)."""
+        return {
+            "version": "1.0",
+            "type": "THREAT_DETECTION",
+            "source": "Sentinel_Honeypot_v2",
+            "timestamp": report["submitted_at"],
+            "severity": report["priority"],
+            "attacker": {
+                "ip": report.get("iocs", {}).get("ip", "unknown"),
+                "campaign": report.get("campaign_id")
+            },
+            "action_taken": "BLOCK_AND_REPORT",
+            "technique_id": "T1566" # Phishing
+        }
+
     def get_all_reports(self) -> List[Dict]:
         """Get all filed reports."""
         return list(self.reports.values())
