@@ -60,8 +60,9 @@ class ThreatIntelligenceEngine:
         """
         Generate unique campaign ID based on shared entities.
         
-        Groups scams that share phone, UPI, or URL patterns
-        into the same campaign cluster.
+        🔥 Enterprise Correlation Logic:
+        campaign_id = hash(phone + upi + domain)
+        Groups scams into clusters like top SOCs.
         """
         # Build hash input from key entities
         hash_parts = []
