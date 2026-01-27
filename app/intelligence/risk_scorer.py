@@ -156,13 +156,13 @@ class RiskScoringEngine:
     def _score_to_level(self, score: float) -> str:
         """Convert score to threat level."""
         if score >= 0.8:
-            return "critical"
+            return "CRITICAL"
         elif score >= 0.6:
-            return "high"
+            return "HIGH"
         elif score >= 0.4:
-            return "medium"
+            return "MEDIUM"
         else:
-            return "low"
+            return "LOW"
     
     def get_risk_breakdown(
         self,
