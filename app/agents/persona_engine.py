@@ -376,7 +376,13 @@ class PersonaEngine:
         }
         
         persona_name = persona_map.get(scam_type, "elderly_excited")
-        return PERSONAS[persona_name]
+        
+        # 🔥 Dynamic Profile Injection (Realism)
+        from app.decoys.victim_profiles import profile_generator
+        selected_persona = PERSONAS[persona_name].copy()
+        selected_persona["victim_profile"] = profile_generator.generate_profile()
+        
+        return selected_persona
     
     async def generate_response(
         self,
@@ -434,12 +440,16 @@ class PersonaEngine:
                 history_text += f"You: {msg.get('honeypot_response', '')}\n"
         
         intel = intelligence or {}
+        victim = persona.get("victim_profile", {})
         
         prompt = RESPONSE_GENERATION_PROMPT.format(
             persona_name=persona["name"],
             persona_age=persona["age"],
             persona_traits=", ".join(persona["traits"]),
             language_style=persona["language"],
+            victim_bank=victim.get("bank", "HDFC"),
+            victim_balance=victim.get("balance", "₹2,50,000"),
+            victim_upi=victim.get("upi_id", "user123@okhdfc"),
             scam_type=scam_type,
             phase=current_phase,
             phase_goal=PHASE_GOALS.get(current_phase, "Keep conversation going"),

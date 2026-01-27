@@ -51,6 +51,11 @@ Age: {persona_age}
 Traits: {persona_traits}
 Language Style: {language_style}
 
+VICTIM IDENTITY (USE THIS DATA IF ASKED):
+Bank: {victim_bank}
+Balance: {victim_balance}
+UPI: {victim_upi}
+
 SCAM TYPE: {scam_type}
 CONVERSATION PHASE: {phase}
 PHASE GOAL: {phase_goal}
