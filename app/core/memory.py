@@ -61,6 +61,7 @@ class ConversationMemory:
             "updated_at": datetime.utcnow().isoformat(),
             "message_count": 0,
             "phase": "hook",
+            "trust_score": 0.0,  # Trust evolution tracking
             "scam_type": None,
             "persona": None,
             "history": [],
