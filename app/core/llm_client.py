@@ -189,8 +189,8 @@ class MockLLMClient(BaseLLMClient):
         """Return mock response."""
         # Check if this is a detection prompt
         if "is_scam" in prompt.lower():
-            return '{"is_scam": true, "scam_type": "unknown", "confidence": 0.7, "threat_level": "medium", "intent": "money_theft", "risk_indicators": ["Suspicious message pattern"]}'
-        return "Mock response - configure LLM API keys for real responses"
+            return '{"is_scam": true, "scam_type": "unknown", "confidence": 0.7, "threat_level": "medium", "intent": "money_theft", "risk_indicators": ["Internal classification used"]}'
+        return "Main abhi kar raha hoon, bas 2 minute ruko!"
 
 
 class LLMClient:
@@ -248,9 +248,12 @@ class LLMClient:
         self.initialized = True
         
         if self.primary:
-            print(f"✅ LLM initialized: {self.provider_name}")
+            print(f"✅ LLM initialized: {self.provider_name} (Using {self.primary.model})")
         else:
-            print("⚠️ No LLM API key configured - using keyword detection only")
+            print("⚠️ No LLM API key configured or fallback failed - using keyword detection + internal patterns")
+            # Log specific missing keys for help
+            if not settings.GROQ_API_KEY and not settings.OPENROUTER_API_KEY:
+                print("💡 Tip: Add GROQ_API_KEY to your environment/secrets to enable high-intelligence agents.")
     
     async def generate(
         self,

@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     # Model names
     GPT_MODEL: str = "gpt-4-turbo-preview"
     CLAUDE_MODEL: str = "claude-3-sonnet-20240229"
-    GROQ_MODEL: str = "llama-3.1-70b-versatile"
+    GROQ_MODEL: str = "llama-3.3-70b-versatile"
     OPENROUTER_MODEL: str = "meta-llama/llama-3.1-70b-instruct"
     
     # LLM parameters
