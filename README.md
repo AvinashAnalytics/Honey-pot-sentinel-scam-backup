@@ -259,6 +259,15 @@ This system follows the **HoneyDOC** reference architecture for high-interaction
     *   **Analysis**: Real-time TTP extraction and risk scoring.
 
 *This ensures the module is not just a "bot", but a research-grade security instrument.*
+
+### ⚔️ MITRE ATT&CK Framework Mapping
+The system automatically maps detected threats to Enterprise Matrix TTPs:
+*   **Initial Access**: `T1566` (Phishing)
+*   **Execution**: `T1204` (User Execution)
+*   **Defense Evasion**: `T1036` (Masquerading)
+*   **Credential Access**: `T1078` (Valid Accounts)
+
+*This standardized TTP mapping allows direct integration with SOAR playbooks.*
 *   **SOAR Automation**: Auto-triggers playbooks via `SiemForwarder` for rapid response.
 *   **XDR Compatibility**: Correlates honeypot logs with endpoint EDR data for 360° visibility.
 

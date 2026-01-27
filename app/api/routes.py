@@ -312,7 +312,7 @@ async def get_threat_campaigns():
                 "phone_numbers": ["+91-98765XXXXX", "+91-87654XXXXX"],
                 "keywords": ["lottery", "prize", "crore", "lucky draw"]
             },
-            "ttps": ["urgency_tactics", "bank_detail_request", "processing_fee"],
+            "ttps": ["T1566.001 - Spear Phishing Link", "T1078 - Valid Accounts", "T1204.001 - User Execution"],
             "attribution": "Unknown threat actor - possibly organized crime syndicate",
             "law_enforcement_status": "reported_to_cyber_cell"
         },

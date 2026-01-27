@@ -246,6 +246,13 @@ with tab_campaigns:
                     if iocs.get("upi_ids"): st.code("\n".join(iocs["upi_ids"][:3]))
                     if iocs.get("domains"): st.code("\n".join(iocs["domains"][:2]))
 
+                # 🔥 MITRE TTPs Display
+                if camp.get("ttps"):
+                    st.write("**MITRE ATT&CK TTPs:**")
+                    cols = st.columns(len(camp["ttps"]))
+                    for idx, ttp in enumerate(camp["ttps"]):
+                        cols[idx].caption(f"🛡️ {ttp}")
+
 # -----------------------------------------------------------------------------
 # TAB 3: FORENSICS LAB (Analyze)
 # -----------------------------------------------------------------------------
