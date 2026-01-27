@@ -28,7 +28,7 @@ from app.intelligence.threat_engine import ThreatIntelligenceEngine
 from app.intelligence.risk_scorer import RiskScoringEngine
 from app.intelligence.campaign_tracker import CampaignTracker
 
-from app.enforcement.police_api import CyberPoliceAPI, BankFreezeAPI
+from app.enforcement.police_api import CyberPoliceAPI, ActionRecommendationAPI
 
 from app.config import settings
 from app.utils.logger import AgentLogger
@@ -63,7 +63,7 @@ class HoneypotOrchestrator:
         
         # Law enforcement
         self.police_api: Optional[CyberPoliceAPI] = None
-        self.bank_api: Optional[BankFreezeAPI] = None
+        self.bank_api: Optional[ActionRecommendationAPI] = None
     
     async def initialize(self) -> None:
         """Initialize all agents and components."""
@@ -89,7 +89,7 @@ class HoneypotOrchestrator:
         # Initialize law enforcement APIs
         if settings.ENABLE_LAW_ENFORCEMENT_API:
             self.police_api = CyberPoliceAPI()
-            self.bank_api = BankFreezeAPI()
+            self.bank_api = ActionRecommendationAPI()
         
         self.initialized = True
         self.logger.info("Orchestrator initialized successfully")
@@ -236,19 +236,19 @@ class HoneypotOrchestrator:
                     "status": report["status"]
                 })
             
-            # Request UPI freeze if available
+            # Request UPI Block Recommendation (Realistic)
             if self.bank_api and merged_intel.get("upi_ids"):
                 for upi in merged_intel["upi_ids"][:2]:
-                    freeze = self.bank_api.request_upi_freeze(
+                    rec = self.bank_api.recommend_upi_action(
                         upi,
                         f"Fraudulent UPI involved in {detection['scam_type']}",
                         threat_intel
                     )
                     enforcement_actions.append({
-                        "type": "upi_freeze",
-                        "request_id": freeze["request_id"],
+                        "type": "action_recommendation",
+                        "request_id": rec["request_id"],
                         "upi_id": upi,
-                        "status": freeze["status"]
+                        "status": "recommended_for_block"
                     })
         
         # Get conversation strategy info

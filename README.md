@@ -103,7 +103,7 @@ Open [http://localhost:8000/docs](http://localhost:8000/docs) and try:
 | `/api/v1/engagement-metrics` | GET | Honeypot engagement statistics |
 | `/api/v1/scammer-profiles` | GET | Behavioral threat actor profiles |
 | `/api/v1/enforcement/report` | POST | File Cyber Police report |
-| `/api/v1/enforcement/freeze-upi` | POST | Request UPI freeze via NPCI |
+| `/api/v1/enforcement/recommend-upi-action` | POST | Cyber Cell Action Recommendation |
 
 ---
 
@@ -126,7 +126,7 @@ Open [http://localhost:8000/docs](http://localhost:8000/docs) and try:
 ├─────────────────────────────────────────────────────────────┤
 │  ┌─────────────────────────────────────────────────────────┐│
 │  │ LAW ENFORCEMENT SIMULATION                              ││
-│  │ • Cyber Police Report (NCRP)  • UPI Freeze (NPCI)       ││
+│  │ • Cyber Police Report (NCRP)  • Action Recommendation       ││
 │  └─────────────────────────────────────────────────────────┘│
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -424,7 +424,7 @@ This system is designed for seamless integration with India's national cybercrim
 
 - **NCRP Integration**: `/api/v1/enforcement/report` → Auto-generate FIR data
 - **NPCI Feed**: `/api/v1/threat-campaigns` → Fraudulent UPI blacklist
-- **Bank API**: `/api/v1/enforcement/freeze-upi` → Instant UPI freeze requests
+- **Bank API**: `/api/v1/enforcement/recommend-upi-action` → Cyber Cell action recommendations
 - **Cyber Cell Dashboard**: `/api/v1/stats` → Real-time scam analytics
 
 > *"This architecture matches RBI fraud pipelines, where detection, intelligence extraction, and law enforcement reporting happen in real-time."*

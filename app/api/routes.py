@@ -470,23 +470,23 @@ async def file_police_report(request: EnforcementReportRequest):
     return {"status": "success", "report": report}
 
 
-@enforcement_router.post("/freeze-upi")
-async def request_upi_freeze(request: UPIFreezeRequest):
+@enforcement_router.post("/recommend-upi-action")
+async def recommend_upi_action(request: UPIFreezeRequest):
     """
-    Request UPI freeze via simulated NPCI system.
+    Recommend UPI action (blocking/monitoring) via simulated Cyber Cell system.
     """
     if not orchestrator.bank_api:
         raise HTTPException(status_code=503, detail="Bank API not enabled")
     
     threat_intel = {"campaign_id": request.campaign_id} if request.campaign_id else {}
     
-    freeze = orchestrator.bank_api.request_upi_freeze(
+    recommendation = orchestrator.bank_api.recommend_upi_action(
         request.upi_id,
         request.reason,
         threat_intel
     )
     
-    return {"status": "success", "freeze_request": freeze}
+    return {"status": "success", "action_recommendation": recommendation}
 
 
 @enforcement_router.get("/reports")

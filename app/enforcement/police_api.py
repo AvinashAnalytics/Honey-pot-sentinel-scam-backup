@@ -140,19 +140,20 @@ class CyberPoliceAPI:
         return list(self.reports.values())
 
 
-class BankFreezeAPI:
+class ActionRecommendationAPI:
     """
-    Simulated Bank/UPI Freeze API.
+    Simulated Cyber Cell Recommendation API.
     
-    In production, this would connect to NPCI/RBI systems
-    for freezing fraudulent UPI handles and bank accounts.
+    Generates actionable intelligence packets for banks/NPCI.
+    Note: Real freeze actions require regulatory process.
+    This API simulates the 'Request for Action' submission.
     """
     
     def __init__(self):
-        self.logger = AgentLogger("bank_freeze_api")
-        self.freeze_requests: Dict[str, Dict] = {}
+        self.logger = AgentLogger("action_recommendation_api")
+        self.action_requests: Dict[str, Dict] = {}
     
-    def request_upi_freeze(
+    def recommend_upi_action(
         self,
         upi_id: str,
         reason: str,
@@ -160,9 +161,9 @@ class BankFreezeAPI:
         priority: str = "high"
     ) -> Dict[str, Any]:
         """
-        Request UPI ID freeze via simulated NPCI system.
+        Submit a recommendation to NPCI/Bank for UPI blocking.
         """
-        request_id = f"NPCI-FREEZE-{datetime.utcnow().strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
+        request_id = f"CYBER-REC-{datetime.utcnow().strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
         
         # Parse UPI provider
         provider = "unknown"
