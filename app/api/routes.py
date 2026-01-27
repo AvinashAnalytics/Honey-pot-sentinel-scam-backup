@@ -234,6 +234,23 @@ async def get_campaigns():
     }
 
 
+@api_router.get("/threat-intel")
+async def get_threat_intelligence_feed():
+    """
+    🔥 Threat Intelligence Feed (Growth & Top Entities).
+    
+    Returns top attackers and growth stats for dashboard.
+    """
+    if not orchestrator.campaign_tracker:
+        return {
+            "top_upis": [],
+            "top_phones": [],
+            "attack_growth": "0%",
+            "active_campaigns": 0
+        }
+    return orchestrator.campaign_tracker.get_global_threat_stats()
+
+
 @api_router.get("/threat-campaigns")
 async def get_threat_campaigns():
     """
