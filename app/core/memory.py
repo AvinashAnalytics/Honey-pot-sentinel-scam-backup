@@ -177,8 +177,8 @@ class ConversationMemory:
         """Get global statistics."""
         scam_distribution = {}
         for conv in self.conversations.values():
-            scam_type = conv.get("scam_type", "unknown")
-            scam_distribution[scam_type] = scam_distribution.get(scam_type, 0) + 1
+            scam_type = conv.get("scam_type") or "pending"
+            scam_distribution[str(scam_type)] = scam_distribution.get(str(scam_type), 0) + 1
         
         return {
             **self.stats,
