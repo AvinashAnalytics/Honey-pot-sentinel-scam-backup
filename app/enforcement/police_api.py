@@ -267,11 +267,17 @@ class ReportGenerator:
                 "scam_pattern": threat_intel.get("scam_pattern"),
                 "fraud_vector": threat_intel.get("fraud_vector"),
                 "severity": threat_intel.get("severity"),
-                "iocs": threat_intel.get("iocs", {})
+                "iocs": threat_intel.get("iocs", {}),
+                "recommended_actions": threat_intel.get("recommended_actions", ["Immediate Block", "Trace IP"])
             },
+            "timeline": [
+                {"timestamp": msg.get("timestamp", "unknown"), "event": f"Message turn {msg.get('turn')}"}
+                for msg in conversation.get("history", [])
+            ],
             "conversation_transcript": [
                 {
                     "turn": msg.get("turn"),
+                    "timestamp": msg.get("timestamp"),
                     "scammer": msg.get("scammer_message"),
                     "honeypot": msg.get("honeypot_response")
                 }
