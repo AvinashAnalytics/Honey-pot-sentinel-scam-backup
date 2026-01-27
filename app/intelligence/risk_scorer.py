@@ -21,12 +21,13 @@ class RiskScoringEngine:
     """
     
     # Risk factor weights (must sum to 1.0)
+    # Risk factor weights (must sum to 1.0)
+    # Formula: keyword*0.3 + urgency*0.25 + payment*0.25 + campaign*0.2
     WEIGHTS = {
-        "keyword_score": 0.20,
-        "urgency_score": 0.15,
+        "keyword_score": 0.30,
+        "urgency_score": 0.25,
         "payment_request_score": 0.25,
-        "pattern_match_score": 0.20,
-        "intel_risk_score": 0.20
+        "campaign_match_score": 0.20
     }
     
     # Urgency keywords
@@ -92,44 +93,22 @@ class RiskScoringEngine:
         if payment_matches:
             explanations.append(f"💰 Payment request indicators: {', '.join(payment_matches[:3])}")
         
-        # 4. Pattern Match Score (based on scam type severity)
+        # 4. Campaign Match Score (based on scam type severity)
         if scam_type in self.HIGH_RISK_SCAMS:
-            pattern_score = 1.0
-            explanations.append(f"🚨 High-risk scam type: {scam_type}")
+            campaign_score = 1.0
+            explanations.append(f"🚨 High-risk campaign match: {scam_type}")
         elif scam_type in self.MEDIUM_RISK_SCAMS:
-            pattern_score = 0.7
-            explanations.append(f"⚠️ Medium-risk scam type: {scam_type}")
+            campaign_score = 0.7
+            explanations.append(f"⚠️ Medium-risk campaign match: {scam_type}")
         else:
-            pattern_score = 0.4
+            campaign_score = 0.4
         
-        # 5. Intelligence Risk Score (based on what's been extracted)
-        intel_score = 0.0
-        intel_factors = []
-        
-        if intelligence.get("upi_ids"):
-            intel_score += 0.35
-            intel_factors.append("UPI ID exposed")
-        if intelligence.get("phone_numbers"):
-            intel_score += 0.25
-            intel_factors.append("Phone number exposed")
-        if intelligence.get("bank_accounts"):
-            intel_score += 0.40
-            intel_factors.append("Bank account exposed")
-        if intelligence.get("urls"):
-            intel_score += 0.20
-            intel_factors.append("Suspicious URLs found")
-        
-        intel_score = min(intel_score, 1.0)
-        if intel_factors:
-            explanations.append(f"🎯 Scammer data exposed: {', '.join(intel_factors)}")
-        
-        # Calculate weighted score
+        # Calculate weighted score (Formula: keyword*0.3 + urgency*0.25 + payment*0.25 + campaign*0.2)
         risk_score = (
             self.WEIGHTS["keyword_score"] * keyword_score +
             self.WEIGHTS["urgency_score"] * urgency_score +
             self.WEIGHTS["payment_request_score"] * payment_score +
-            self.WEIGHTS["pattern_match_score"] * pattern_score +
-            self.WEIGHTS["intel_risk_score"] * intel_score
+            self.WEIGHTS["campaign_match_score"] * campaign_score
         )
         
         # Boost by detection confidence
@@ -187,22 +166,14 @@ class RiskScoringEngine:
         payment_matches = [kw for kw in self.PAYMENT_KEYWORDS if kw in message_lower]
         payment_score = min(len(payment_matches) / 3, 1.0)
         
-        pattern_score = 1.0 if scam_type in self.HIGH_RISK_SCAMS else (0.7 if scam_type in self.MEDIUM_RISK_SCAMS else 0.4)
-        
-        intel_score = 0.0
-        if intelligence.get("upi_ids"): intel_score += 0.35
-        if intelligence.get("phone_numbers"): intel_score += 0.25
-        if intelligence.get("bank_accounts"): intel_score += 0.40
-        if intelligence.get("urls"): intel_score += 0.20
-        intel_score = min(intel_score, 1.0)
+        campaign_score = 1.0 if scam_type in self.HIGH_RISK_SCAMS else (0.7 if scam_type in self.MEDIUM_RISK_SCAMS else 0.4)
         
         # Calculate total
         total_score = (
             self.WEIGHTS["keyword_score"] * keyword_score +
             self.WEIGHTS["urgency_score"] * urgency_score +
             self.WEIGHTS["payment_request_score"] * payment_score +
-            self.WEIGHTS["pattern_match_score"] * pattern_score +
-            self.WEIGHTS["intel_risk_score"] * intel_score
+            self.WEIGHTS["campaign_match_score"] * campaign_score
         )
         total_score = min(total_score * (0.5 + confidence * 0.5), 1.0)
         
@@ -225,15 +196,10 @@ class RiskScoringEngine:
                     "weight": self.WEIGHTS["payment_request_score"],
                     "contribution": round(payment_score * self.WEIGHTS["payment_request_score"], 3)
                 },
-                "pattern_match_score": {
-                    "value": round(pattern_score, 2),
-                    "weight": self.WEIGHTS["pattern_match_score"],
-                    "contribution": round(pattern_score * self.WEIGHTS["pattern_match_score"], 3)
-                },
-                "intel_risk_score": {
-                    "value": round(intel_score, 2),
-                    "weight": self.WEIGHTS["intel_risk_score"],
-                    "contribution": round(intel_score * self.WEIGHTS["intel_risk_score"], 3)
+                "campaign_match_score": {
+                    "value": round(campaign_score, 2),
+                    "weight": self.WEIGHTS["campaign_match_score"],
+                    "contribution": round(campaign_score * self.WEIGHTS["campaign_match_score"], 3)
                 }
             }
         }
