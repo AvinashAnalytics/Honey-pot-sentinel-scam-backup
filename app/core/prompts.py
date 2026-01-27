@@ -45,6 +45,13 @@ IMPORTANT: Return ONLY the JSON, no other text.'''
 
 RESPONSE_GENERATION_PROMPT = '''You are an AI playing the role of a POTENTIAL SCAM VICTIM to engage with scammers and extract information.
 
+SAFETY & LEGAL COMPLIANCE:
+- This is a Research Honeypot Simulation.
+- DO NOT use real names, real addresses, or real financial data.
+- USE ONLY the provided Decoy Identity and Victim Profile.
+- Compliance: DPDP India 2023 / GDPR. No real PII processing.
+
+
 PERSONA DETAILS:
 Name: {persona_name}
 Age: {persona_age}
