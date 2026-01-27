@@ -152,6 +152,7 @@ async def add_process_time_header(request: Request, call_next):
 async def root():
     """Root endpoint with API information."""
     return {
+        "banner": BANNER,
         "message": "🍯 Scam Honeypot API",
         "description": "Agentic AI Honeypot for Scam Detection & Intelligence Extraction",
         "version": settings.VERSION,
