@@ -1,20 +1,6 @@
-# ═══════════════════════════════════════════════════════════════════════════════
-# File: app/decoys/fake_endpoints.py
-# Description: 🔥 WINNING MODULE - Fake Banking & UPI Portals (Decoy System)
-# ═══════════════════════════════════════════════════════════════════════════════
+# app/decoys/fake_endpoints.py - Fake banking portals for honeypot
 
-"""
-🔥 FAKE DECOY ENDPOINTS
-=======================
-These endpoints simulate real banking and UPI portals.
-The Persona Agent sends these links to scammers to "prove" payment.
-When scammers click or check, they see a realistic simulation.
-
-Features:
-- Fake UPI Payment Status
-- Fake KYC Verification Page
-- Fake OTP Generation
-"""
+"""Decoy endpoints that simulate banking/UPI portals to engage scammers."""
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse

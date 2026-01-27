@@ -42,10 +42,14 @@ guvi_router = APIRouter(prefix="/api/guvi", tags=["GUVI Challenge"])
 API_KEY_NAME = "x-api-key"
 api_key_header = APIKeyHeader(name=API_KEY_NAME, auto_error=True)
 
+# Get GUVI API key from environment (set in HF Spaces secrets)
+import os
+GUVI_API_KEY = os.getenv("GUVI_API_KEY", "GUVI_HACKATHON_V2")
+
 async def verify_api_key(api_key: str = Security(api_key_header)):
-    """Simple API Key verification for hackathon submission."""
-    # In production, this would check against a DB or env var
-    if api_key != settings.OPENAI_API_KEY and api_key != "GUVI_HACKATHON_V2":
+    """Verify x-api-key header for GUVI challenge."""
+    # Accept: GUVI_API_KEY from env, or fallback default
+    if api_key != GUVI_API_KEY:
         raise HTTPException(
             status_code=403,
             detail="Forbidden: Invalid API Key"

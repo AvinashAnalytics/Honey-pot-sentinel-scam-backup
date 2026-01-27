@@ -1,9 +1,6 @@
-# ═══════════════════════════════════════════════════════════════════════════════
-# File: app/agents/scam_detector.py
-# Description: Scam detection agent with LLM and keyword hybrid detection
-# ═══════════════════════════════════════════════════════════════════════════════
+# app/agents/scam_detector.py - Scam detection agent
 
-"""Scam Detection Agent using hybrid LLM + keyword approach."""
+"""Hybrid LLM + keyword scam detection."""
 
 import re
 import json
@@ -14,10 +11,7 @@ from app.core.prompts import SCAM_DETECTION_PROMPT
 from app.config import settings
 from app.utils.logger import AgentLogger
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# SCAM DATABASE (All 10 types)
-# ─────────────────────────────────────────────────────────────────────────────
+# 10 scam types database
 
 SCAM_DATABASE = {
     "lottery_scam": {

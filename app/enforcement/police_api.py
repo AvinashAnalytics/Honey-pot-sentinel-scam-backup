@@ -1,18 +1,6 @@
-# ═══════════════════════════════════════════════════════════════════════════════
-# File: app/enforcement/police_api.py
-# Description: 🔥 WINNING MODULE - Cyber Police Simulation API
-# ═══════════════════════════════════════════════════════════════════════════════
+# app/enforcement/police_api.py - Law enforcement simulation
 
-"""
-Law Enforcement API Simulation
-
-Simulates integration with:
-- National Cyber Crime Reporting Portal (NCRP)
-- Cyber Police Cell
-- RBI Fraud Reporting
-
-🏆 Judges love real-world deployment readiness!
-"""
+"""Simulated integration with NCRP, Cyber Police, RBI for threat reporting."""
 
 import uuid
 from datetime import datetime

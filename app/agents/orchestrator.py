@@ -1,18 +1,6 @@
-# ═══════════════════════════════════════════════════════════════════════════════
-# File: app/agents/orchestrator.py
-# Description: Main Agent Orchestrator - Coordinates all agents
-# ═══════════════════════════════════════════════════════════════════════════════
+# app/agents/orchestrator.py - Main agent controller
 
-"""
-Honeypot Orchestrator - Coordinates all agents for scam engagement.
-
-This is the main controller that:
-1. Receives scammer messages
-2. Coordinates detection, persona, intelligence agents
-3. Applies threat intelligence and risk scoring
-4. Optionally triggers law enforcement APIs
-5. Returns comprehensive response
-"""
+"""Coordinates all agents for scam detection and honeypot engagement."""
 
 from typing import Dict, Any, Optional, List
 import time

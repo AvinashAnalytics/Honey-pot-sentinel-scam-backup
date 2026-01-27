@@ -1,17 +1,11 @@
-# ═══════════════════════════════════════════════════════════════════════════════
-# File: app/api/schemas.py
-# Description: Pydantic models for API request/response
-# ═══════════════════════════════════════════════════════════════════════════════
+# app/api/schemas.py - Pydantic models for API request/response
 
-"""API Schemas for the Scam Honeypot System."""
+"""API request and response schemas."""
 
 from pydantic import BaseModel, Field
 from typing import List, Dict, Optional, Any
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# REQUEST MODELS
-# ─────────────────────────────────────────────────────────────────────────────
+# Request models
 
 class AnalyzeRequest(BaseModel):
     """Request model for message analysis."""
