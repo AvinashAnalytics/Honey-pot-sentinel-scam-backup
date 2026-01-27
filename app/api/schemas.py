@@ -101,7 +101,6 @@ class AnalyzeResponse(BaseModel):
     threat_level: str
     risk_score: float = 0.0
     risk_explanation: List[str] = []
-    explanation: Optional[List[str]] = None  # 🔥 Explainable AI
     honeypot_response: HoneypotResponse
     extracted_intelligence: ExtractedIntelligence
     aggregated_intelligence: Dict[str, List[str]] = {}
@@ -111,9 +110,8 @@ class AnalyzeResponse(BaseModel):
     analysis: AnalysisDetails
     enforcement_actions: List[EnforcementAction] = []
     telemetry: Optional[Dict[str, Any]] = None
-    agent_steps: Optional[List[str]] = None
-    agentic_steps: Optional[List[str]] = None  # 🔥 Agentic AI Steps
-    agent_loop: Optional[List[str]] = None     # 🔥 Real Agentic Loop
+    agentic_steps: Optional[List[str]] = None
+    agent_loop: Optional[List[str]] = None
     adaptive_policy: Optional[Dict[str, Any]] = None
     metadata: Metadata
 
