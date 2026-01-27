@@ -1,28 +1,35 @@
-# Use the official Python 3.10 Slim image (Lightweight & Fast)
+# ═══════════════════════════════════════════════════════════════════════════════
+# SCAM HONEYPOT SYSTEM - DOCKERFILE
+# India AI Impact Buildathon 2025
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Use Python 3.10 Slim (Lightweight & Fast)
 FROM python:3.10-slim
 
-# Set the working directory inside the container
+# Set working directory
 WORKDIR /app
 
-# Copy the requirements file first to leverage Docker caching
+# Copy requirements first (Docker cache optimization)
 COPY requirements.txt .
 
-# Install dependencies without storing cache (saves space)
+# Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of the application code
-COPY main.py .
+# Copy application code
+COPY app/ ./app/
+COPY dashboard.py .
 
-# Create a non-root user (REQUIRED by Hugging Face for security)
+# Create non-root user (Hugging Face requirement)
 RUN useradd -m -u 1000 user
 USER user
 
-# Set home environment variables for the new user
+# Set environment variables
 ENV HOME=/home/user \
-    PATH=/home/user/.local/bin:$PATH
+    PATH=/home/user/.local/bin:$PATH \
+    PYTHONPATH=/app
 
-# Expose port 7860 (REQUIRED by Hugging Face Spaces - NOT 8000)
+# Expose port (Hugging Face Spaces requires 7860)
 EXPOSE 7860
 
-# Command to run the API using Uvicorn on the correct port
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "7860"]
+# Command to run the API
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860"]
