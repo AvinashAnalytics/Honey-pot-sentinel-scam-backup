@@ -280,6 +280,22 @@ This project is engineered for **Ethical Security Research**:
 4.  **GDPR/Privacy Safe**: Attacker metadata (IP/UA) is collected under "Legitimate Interest" for fraud prevention (Recital 49 GDPR).
 
 ---
+
+## ⚔️ Autonomous Cyber Warfare Simulation (Red vs Blue)
+
+Run the advanced simulation to witness **Red Team (Attacker AI)** fighting **Blue Team (Sentinel AI)** in real-time.
+
+```bash
+python simulate_attack.py
+```
+
+**What you will see:**
+*   **Agentic OODA Loop**: `Observe` → `Plan` → `Act` visualization for both agents.
+*   **Real-time MITRE Mapping**: TTPs (e.g., T1566 Phishing) identified on the fly.
+*   **Automated Risk Escalation**: Simulated NCRP reporting when risk > 0.8.
+
+---
+
 ```mermaid
 graph LR
     Honeypot[Sentinel Honeypot] -->|JSON Telemetry| SIEM[Splunk / Sentinel]
