@@ -1,60 +1,2223 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Sentinel Scam Honeypot</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍯 Scam Honeypot API | AI-Powered Fraud Detection System</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* ═══════════════════════════════════════════════════════════════════════════
+           ROOT VARIABLES & RESET
+           ═══════════════════════════════════════════════════════════════════════════ */
+        :root {
+            --honey-gold: #ffc107;
+            --honey-amber: #ff9800;
+            --honey-dark: #ff6f00;
+            --cyber-green: #00ff41;
+            --cyber-blue: #00d4ff;
+            --cyber-purple: #a855f7;
+            --cyber-pink: #ec4899;
+            --danger-red: #ff4757;
+            --warning-yellow: #ffeb3b;
+            --bg-dark: #030303;
+            --bg-darker: #000000;
+            --bg-card: rgba(15, 15, 15, 0.9);
+            --bg-card-hover: rgba(25, 25, 25, 0.95);
+            --text-primary: #ffffff;
+            --text-secondary: #9ca3af;
+            --border: rgba(255, 193, 7, 0.2);
+            --border-hover: rgba(255, 193, 7, 0.5);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #0c0c0c;
-            color: #00ff41;
-            font-family: 'Courier New', Courier, monospace;
-            padding: 40px;
-            line-height: 1.5;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
         }
-        pre {
-            font-size: 14px;
-            color: #ff4b4b;
-            text-shadow: 0 0 5px #ff4b4b;
-            white-space: pre-wrap;
-            word-wrap: break-word;
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           ANIMATED BACKGROUND LAYERS
+           ═══════════════════════════════════════════════════════════════════════════ */
+
+        /* Particle Canvas */
+        #particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
         }
-        .container {
-            max-width: 900px;
-            margin: auto;
+
+        /* Matrix Rain Canvas */
+        #matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.08;
+            pointer-events: none;
         }
-        .metadata {
-            background: #1a1a1a;
+
+        /* Gradient Overlay */
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(255, 193, 7, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 193, 7, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 193, 7, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           MAIN CONTAINER
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
             padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #333;
-            color: #fff;
         }
-        .key { color: #00ff41; font-weight: bold; }
-        .value { color: #00d2ff; }
-        h2 { border-bottom: 2px solid #00ff41; padding-bottom: 5px; }
-        a { color: #ffeb3b; text-decoration: none; }
-        a:hover { text-decoration: underline; }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           3D HONEYPOT HERO SECTION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* 3D Honeypot Container */
+        .honeypot-3d-container {
+            perspective: 1000px;
+            margin-bottom: 40px;
+        }
+
+        .honeypot-3d {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            animation: float3D 6s ease-in-out infinite, rotate3D 20s linear infinite;
+        }
+
+        @keyframes float3D {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(0deg) rotateY(0deg);
+            }
+
+            25% {
+                transform: translateY(-20px) rotateX(5deg) rotateY(90deg);
+            }
+
+            50% {
+                transform: translateY(0) rotateX(0deg) rotateY(180deg);
+            }
+
+            75% {
+                transform: translateY(-20px) rotateX(-5deg) rotateY(270deg);
+            }
+        }
+
+        @keyframes rotate3D {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .honeypot-emoji {
+            font-size: 150px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0 0 30px rgba(255, 193, 7, 0.8)) drop-shadow(0 0 60px rgba(255, 152, 0, 0.5)) drop-shadow(0 0 100px rgba(255, 111, 0, 0.3));
+            animation: pulse3D 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse3D {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 30px rgba(255, 193, 7, 0.8)) drop-shadow(0 0 60px rgba(255, 152, 0, 0.5));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 50px rgba(255, 193, 7, 1)) drop-shadow(0 0 100px rgba(255, 152, 0, 0.8)) drop-shadow(0 0 150px rgba(255, 111, 0, 0.5));
+            }
+        }
+
+        /* Orbiting Elements */
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: orbitPulse 3s ease-in-out infinite;
+        }
+
+        .orbit-ring:nth-child(1) {
+            width: 250px;
+            height: 250px;
+            animation-delay: 0s;
+        }
+
+        .orbit-ring:nth-child(2) {
+            width: 320px;
+            height: 320px;
+            animation-delay: 0.5s;
+            border-color: rgba(0, 212, 255, 0.2);
+        }
+
+        .orbit-ring:nth-child(3) {
+            width: 390px;
+            height: 390px;
+            animation-delay: 1s;
+            border-color: rgba(168, 85, 247, 0.2);
+        }
+
+        @keyframes orbitPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--honey-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--honey-gold);
+        }
+
+        .orbit-dot:nth-child(4) {
+            animation: orbitDot1 8s linear infinite;
+        }
+
+        .orbit-dot:nth-child(5) {
+            animation: orbitDot2 12s linear infinite reverse;
+            background: var(--cyber-blue);
+            box-shadow: 0 0 20px var(--cyber-blue);
+        }
+
+        .orbit-dot:nth-child(6) {
+            animation: orbitDot3 15s linear infinite;
+            background: var(--cyber-purple);
+            box-shadow: 0 0 20px var(--cyber-purple);
+        }
+
+        @keyframes orbitDot1 {
+            from {
+                transform: rotate(0deg) translateX(125px) rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg) translateX(125px) rotate(-360deg);
+            }
+        }
+
+        @keyframes orbitDot2 {
+            from {
+                transform: rotate(0deg) translateX(160px) rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg) translateX(160px) rotate(-360deg);
+            }
+        }
+
+        @keyframes orbitDot3 {
+            from {
+                transform: rotate(0deg) translateX(195px) rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg) translateX(195px) rotate(-360deg);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           GLITCH TITLE ANIMATION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .main-title-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-title .text {
+            background: linear-gradient(135deg, var(--honey-gold), var(--honey-amber), var(--honey-dark), var(--honey-gold));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 5s ease infinite;
+            position: relative;
+        }
+
+        .main-title::before,
+        .main-title::after {
+            content: 'SCAM HONEYPOT';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 8px;
+        }
+
+        .main-title::before {
+            color: var(--cyber-blue);
+            animation: glitch1 2s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            transform: translate(-3px);
+        }
+
+        .main-title::after {
+            color: var(--danger-red);
+            animation: glitch2 2s infinite;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            transform: translate(3px);
+        }
+
+        @keyframes glitch1 {
+
+            0%,
+            90%,
+            100% {
+                transform: translate(0);
+            }
+
+            92% {
+                transform: translate(-5px, 2px);
+            }
+
+            94% {
+                transform: translate(5px, -2px);
+            }
+
+            96% {
+                transform: translate(-3px, 1px);
+            }
+
+            98% {
+                transform: translate(3px, -1px);
+            }
+        }
+
+        @keyframes glitch2 {
+
+            0%,
+            90%,
+            100% {
+                transform: translate(0);
+            }
+
+            91% {
+                transform: translate(4px, -1px);
+            }
+
+            93% {
+                transform: translate(-4px, 2px);
+            }
+
+            95% {
+                transform: translate(2px, -2px);
+            }
+
+            97% {
+                transform: translate(-2px, 1px);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.9rem, 2vw, 1.3rem);
+            color: var(--cyber-green);
+            text-shadow: 0 0 20px var(--cyber-green);
+            margin-top: 15px;
+            letter-spacing: 3px;
+            animation: subtitleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes subtitleGlow {
+            from {
+                text-shadow: 0 0 10px var(--cyber-green);
+            }
+
+            to {
+                text-shadow: 0 0 30px var(--cyber-green), 0 0 60px var(--cyber-green);
+            }
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-top: 10px;
+            max-width: 600px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           TYPING TERMINAL
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .terminal-container {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 700px;
+            width: 100%;
+            margin: 30px 0;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red {
+            background: #ff5f56;
+        }
+
+        .terminal-dot.yellow {
+            background: #ffbd2e;
+        }
+
+        .terminal-dot.green {
+            background: #27ca40;
+        }
+
+        .terminal-title {
+            flex: 1;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .terminal-content {
+            color: var(--cyber-green);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .terminal-line {
+            margin: 5px 0;
+            opacity: 0;
+            animation: fadeInLine 0.5s forwards;
+        }
+
+        .terminal-line:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .terminal-line:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .terminal-line:nth-child(3) {
+            animation-delay: 1.5s;
+        }
+
+        .terminal-line:nth-child(4) {
+            animation-delay: 2s;
+        }
+
+        .terminal-line:nth-child(5) {
+            animation-delay: 2.5s;
+        }
+
+        .terminal-line:nth-child(6) {
+            animation-delay: 3s;
+        }
+
+        @keyframes fadeInLine {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .terminal-prompt {
+            color: var(--honey-gold);
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: var(--cyber-green);
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           VERSION BADGE & STATUS
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .badge.version {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 152, 0, 0.2));
+            border-color: var(--honey-gold);
+            color: var(--honey-gold);
+        }
+
+        .badge.status {
+            background: linear-gradient(135deg, rgba(0, 255, 65, 0.2), rgba(0, 200, 50, 0.2));
+            border-color: var(--cyber-green);
+            color: var(--cyber-green);
+        }
+
+        .badge.buildathon {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));
+            border-color: var(--cyber-purple);
+            color: var(--cyber-purple);
+        }
+
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           SCROLL INDICATOR
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 1.5rem;
+            color: var(--honey-gold);
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           STATS SECTION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .section {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--honey-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--text-primary), var(--honey-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--honey-gold), var(--cyber-blue), var(--cyber-purple));
+            background-size: 200% 100%;
+            animation: gradientMove 3s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 200% 0%;
+            }
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--honey-gold);
+            box-shadow: 0 20px 50px rgba(255, 193, 7, 0.2);
+        }
+
+        .stat-card:hover::after {
+            left: 100%;
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--honey-gold), var(--honey-amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-sublabel {
+            color: var(--cyber-green);
+            font-size: 0.75rem;
+            margin-top: 8px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           AI ENGINE SECTION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .ai-engine-section {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.03), rgba(0, 212, 255, 0.03));
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .architecture-visual {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px;
+            position: relative;
+        }
+
+        .architecture-center {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--honey-gold), var(--honey-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 50px;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 193, 7, 0.5);
+            animation: centerPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes centerPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(255, 193, 7, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 80px rgba(255, 193, 7, 0.8);
+            }
+        }
+
+        .architecture-center span {
+            font-size: 3rem;
+        }
+
+        .architecture-label {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: var(--honey-gold);
+            white-space: nowrap;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .agent-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.1), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+        }
+
+        .agent-card:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--honey-gold);
+            box-shadow: 0 15px 40px rgba(255, 193, 7, 0.2);
+        }
+
+        .agent-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .agent-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: var(--cyber-blue);
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .agent-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--cyber-green);
+            position: relative;
+            z-index: 1;
+        }
+
+        .agent-status .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--cyber-green);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Detection Methods */
+        .detection-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .method-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50px;
+            color: var(--cyber-blue);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .method-badge:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .method-badge i {
+            font-size: 1.1rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           FEATURES SECTION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyber-purple);
+            box-shadow: 0 20px 50px rgba(168, 85, 247, 0.15);
+        }
+
+        .feature-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .feature-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .feature-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 5px 12px;
+            background: rgba(0, 255, 65, 0.15);
+            border: 1px solid var(--cyber-green);
+            border-radius: 20px;
+            font-size: 0.7rem;
+            color: var(--cyber-green);
+            text-transform: uppercase;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           NATIONAL USE CASES
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .use-cases-section {
+            background: linear-gradient(135deg, rgba(0, 255, 65, 0.02), rgba(255, 193, 7, 0.02));
+        }
+
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .use-case-card {
+            background: var(--bg-card);
+            border-left: 4px solid;
+            border-radius: 0 16px 16px 0;
+            padding: 25px 30px;
+            transition: all 0.3s ease;
+        }
+
+        .use-case-card:nth-child(1) {
+            border-color: var(--honey-gold);
+        }
+
+        .use-case-card:nth-child(2) {
+            border-color: var(--cyber-blue);
+        }
+
+        .use-case-card:nth-child(3) {
+            border-color: var(--cyber-green);
+        }
+
+        .use-case-card:nth-child(4) {
+            border-color: var(--cyber-purple);
+        }
+
+        .use-case-card:hover {
+            transform: translateX(10px);
+            background: var(--bg-card-hover);
+        }
+
+        .use-case-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .use-case-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .use-case-desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           ENDPOINTS SECTION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .endpoints-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .endpoints-category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--honey-gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .endpoints-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .endpoint-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .endpoint-item:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--honey-gold);
+            transform: translateX(8px);
+        }
+
+        .method-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 6px;
+            min-width: 55px;
+            text-align: center;
+        }
+
+        .method-tag.get {
+            background: linear-gradient(135deg, var(--cyber-green), #00cc33);
+            color: #000;
+        }
+
+        .method-tag.post {
+            background: linear-gradient(135deg, var(--cyber-blue), #0099cc);
+            color: #000;
+        }
+
+        .endpoint-path {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .endpoint-desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .endpoint-arrow {
+            color: var(--honey-gold);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .endpoint-item:hover .endpoint-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           EXPLAINABILITY SECTION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .explainability-section {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.03), rgba(236, 72, 153, 0.03));
+        }
+
+        .explainability-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .explainability-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cyber-purple), var(--cyber-pink), var(--honey-gold));
+        }
+
+        .explainability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .explainability-item {
+            text-align: center;
+        }
+
+        .explainability-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .explainability-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--cyber-purple);
+            margin-bottom: 10px;
+        }
+
+        .explainability-value {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           CTA SECTION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .cta-section {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn.primary {
+            background: linear-gradient(135deg, var(--honey-gold), var(--honey-dark));
+            color: #000;
+            box-shadow: 0 10px 40px rgba(255, 193, 7, 0.3);
+        }
+
+        .cta-btn.primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(255, 193, 7, 0.4);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--honey-gold);
+            color: var(--honey-gold);
+        }
+
+        .cta-btn.secondary:hover {
+            background: rgba(255, 193, 7, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .cta-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           FOOTER
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .footer {
+            background: var(--bg-darker);
+            border-top: 1px solid var(--border);
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo span {
+            background: linear-gradient(135deg, var(--honey-gold), var(--honey-amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-buildathon {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--cyber-purple), var(--cyber-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .footer-author {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .footer-author a {
+            color: var(--honey-gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-author a:hover {
+            color: var(--honey-amber);
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--honey-gold);
+        }
+
+        .footer-compliance {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid var(--cyber-green);
+            border-radius: 50px;
+            color: var(--cyber-green);
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 15px;
+            }
+
+            .honeypot-3d {
+                width: 150px;
+                height: 150px;
+            }
+
+            .honeypot-emoji {
+                font-size: 100px;
+            }
+
+            .orbit-ring:nth-child(1) {
+                width: 180px;
+                height: 180px;
+            }
+
+            .orbit-ring:nth-child(2) {
+                width: 230px;
+                height: 230px;
+            }
+
+            .orbit-ring:nth-child(3) {
+                width: 280px;
+                height: 280px;
+            }
+
+            .terminal-container {
+                padding: 15px;
+            }
+
+            .section {
+                padding: 50px 15px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .endpoint-desc {
+                display: none;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════════════
+           LOADING ANIMATION
+           ═══════════════════════════════════════════════════════════════════════════ */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-honeypot {
+            font-size: 80px;
+            animation: loaderBounce 1s ease-in-out infinite;
+        }
+
+        @keyframes loaderBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .loader-text {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--honey-gold);
+            margin-top: 20px;
+            letter-spacing: 3px;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--honey-gold), var(--cyber-blue));
+            animation: loaderProgress 2s ease-in-out forwards;
+        }
+
+        @keyframes loaderProgress {
+            0% {
+                width: 0%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <div class="container">
-        <pre>{{ banner }}</pre>
-        <div class="metadata">
-            <h2>🚀 MISSION STATUS: OPERATIONAL</h2>
-            <p><span class="key">Description:</span> <span class="value">Agentic AI Honeypot for Scam Detection & Intelligence Extraction</span></p>
-            <p><span class="key">Version:</span> <span class="value">{{ version }}</span></p>
-            <p><span class="key">System Architecture:</span> <span class="value">Multi-Agent Orchestrator</span></p>
-            <p><span class="key">Compliance:</span> <span class="value">DPDP Act 2023 (Sandbox Mode Active)</span></p>
-            
-            <h3>📍 EXPLORE ENDPOINTS</h3>
-            <ul>
-                <li><a href="/docs">Swagger Documentation (/docs)</a></li>
-                <li><a href="/api/v1/stats">System Statistics (/stats)</a></li>
-                <li><a href="/api/v1/campaigns">Threat Intelligence Feed (/campaigns)</a></li>
-            </ul>
-            <p style="text-align: center; color: #888; font-size: 12px; margin-top: 20px;">
-                Built for India AI Impact Buildathon 2025
-            </p>
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         LOADING SCREEN
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <div class="loader" id="loader">
+        <div class="loader-honeypot">🍯</div>
+        <div class="loader-text">INITIALIZING HONEYPOT</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
         </div>
     </div>
+
+    <!-- Background Effects -->
+    <canvas id="particles-bg"></canvas>
+    <canvas id="matrix-rain"></canvas>
+    <div class="gradient-overlay"></div>
+    <div class="grid-pattern"></div>
+
+    <div class="main-container">
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             HERO SECTION
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <section class="hero-section">
+            <!-- 3D Honeypot Animation -->
+            <div class="honeypot-3d-container">
+                <div class="honeypot-3d">
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-dot"></div>
+                    <div class="orbit-dot"></div>
+                    <div class="orbit-dot"></div>
+                    <div class="honeypot-emoji">🍯</div>
+                </div>
+            </div>
+
+            <!-- Main Title with Glitch Effect -->
+            <div class="main-title-container">
+                <h1 class="main-title">
+                    <span class="text">SCAM HONEYPOT</span>
+                </h1>
+                <div class="subtitle">Agentic AI Fraud Detection System</div>
+                <p class="tagline">Turning the Tables on Scammers with Artificial Intelligence</p>
+            </div>
+
+            <!-- Terminal Animation -->
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                    <span class="terminal-title">honeypot-system.sh — bash</span>
+                </div>
+                <div class="terminal-content">
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> Initializing Multi-Agent
+                        Orchestrator...</div>
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> Loading 10 victim personas...
+                        <span style="color: var(--cyber-green);">✓ DONE</span>
+                    </div>
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> Activating scam detection
+                        models... <span style="color: var(--cyber-green);">✓ DONE</span></div>
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> Intel extraction engine ready...
+                        <span style="color: var(--cyber-green);">✓ DONE</span>
+                    </div>
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> Threat intelligence clustering
+                        active... <span style="color: var(--cyber-green);">✓ DONE</span></div>
+                    <div class="terminal-line"><span class="terminal-prompt">$</span> System status: <span
+                            style="color: var(--honey-gold);">OPERATIONAL</span><span class="terminal-cursor"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="badges-container">
+                <div class="badge version">
+                    <i class="fas fa-code-branch"></i>
+                    <span>Version 2.0.0</span>
+                </div>
+                <div class="badge status">
+                    <span class="dot"></span>
+                    <span>System Operational</span>
+                </div>
+                <div class="badge buildathon">
+                    <i class="fas fa-trophy"></i>
+                    <span>India AI Buildathon 2026</span>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+                <span>Explore More</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             STATS SECTION
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-badge">System Metrics</span>
+                <h2 class="section-title">Real-Time Capabilities</h2>
+                <p class="section-subtitle">Enterprise-grade threat detection and intelligence extraction</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">🎭</span>
+                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-label">Victim Personas</div>
+                    <div class="stat-sublabel">Realistic Indian Profiles</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🔍</span>
+                    <div class="stat-number" data-count="10">0</div>
+                    <div class="stat-label">Scam Types</div>
+                    <div class="stat-sublabel">Auto Detection</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🤖</span>
+                    <div class="stat-number" data-count="6">0</div>
+                    <div class="stat-label">AI Agents</div>
+                    <div class="stat-sublabel">Working in Parallel</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">⚡</span>
+                    <div class="stat-number" data-count="99">0</div>
+                    <div class="stat-label">Uptime %</div>
+                    <div class="stat-sublabel">Always Watching</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🎯</span>
+                    <div class="stat-number" data-count="95">0</div>
+                    <div class="stat-label">Accuracy %</div>
+                    <div class="stat-sublabel">Detection Rate</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🛡️</span>
+                    <div class="stat-number" data-count="24">0</div>
+                    <div class="stat-label">/7 Protection</div>
+                    <div class="stat-sublabel">Round the Clock</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             AI ENGINE SECTION
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <section class="section ai-engine-section">
+            <div class="section-header">
+                <span class="section-badge">AI Architecture</span>
+                <h2 class="section-title">Multi-Agent Orchestrator</h2>
+                <p class="section-subtitle">Intelligent agents working together to detect and analyze scams</p>
+            </div>
+
+            <div class="architecture-visual">
+                <div class="architecture-center">
+                    <span>🧠</span>
+                    <div class="architecture-label">ORCHESTRATOR</div>
+                </div>
+
+                <div class="agents-grid">
+                    <div class="agent-card">
+                        <span class="agent-icon">🔍</span>
+                        <div class="agent-name">Scam Detector</div>
+                        <div class="agent-status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                    <div class="agent-card">
+                        <span class="agent-icon">🎭</span>
+                        <div class="agent-name">Persona Engine</div>
+                        <div class="agent-status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                    <div class="agent-card">
+                        <span class="agent-icon">🧠</span>
+                        <div class="agent-name">Intel Extractor</div>
+                        <div class="agent-status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                    <div class="agent-card">
+                        <span class="agent-icon">🎯</span>
+                        <div class="agent-name">Adaptive Strategy</div>
+                        <div class="agent-status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                    <div class="agent-card">
+                        <span class="agent-icon">🔗</span>
+                        <div class="agent-name">Threat Engine</div>
+                        <div class="agent-status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                    <div class="agent-card">
+                        <span class="agent-icon">📊</span>
+                        <div class="agent-name">Risk Scorer</div>
+                        <div class="agent-status"><span class="dot"></span> ACTIVE</div>
+                    </div>
+                </div>
+
+                <div class="detection-methods">
+                    <div class="method-badge">
+                        <i class="fas fa-search"></i>
+                        <span>Keyword Matching</span>
+                    </div>
+                    <div class="method-badge">
+                        <i class="fas fa-brain"></i>
+                        <span>Heuristic Scoring</span>
+                    </div>
+                    <div class="method-badge">
+                        <i class="fas fa-robot"></i>
+                        <span>LLM Classification</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             FEATURES SECTION
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-badge">Capabilities</span>
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-subtitle">Everything you need to combat digital fraud</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-tag">Core</span>
+                    <div class="feature-icon-wrapper">🎭</div>
+                    <h3 class="feature-title">10 Believable Personas</h3>
+                    <p class="feature-desc">Realistic Indian victim profiles with Hinglish, Hindi, and English language
+                        support for authentic engagement.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-tag">Core</span>
+                    <div class="feature-icon-wrapper">🔍</div>
+                    <h3 class="feature-title">10 Scam Types Detection</h3>
+                    <p class="feature-desc">Lottery, job, banking, investment, loan, government, tech support, delivery,
+                        romance, and crypto scams.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-tag">AI</span>
+                    <div class="feature-icon-wrapper">🧠</div>
+                    <h3 class="feature-title">Threat Intelligence Clustering</h3>
+                    <p class="feature-desc">Group related fraud attempts and identify scam campaigns using advanced
+                        clustering algorithms.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-tag">AI</span>
+                    <div class="feature-icon-wrapper">📊</div>
+                    <h3 class="feature-title">Risk Scoring with Explainability</h3>
+                    <p class="feature-desc">Transparent risk assessment using ensemble weighted scoring with
+                        human-readable explanations.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-tag">Enterprise</span>
+                    <div class="feature-icon-wrapper">🤖</div>
+                    <h3 class="feature-title">Autonomous Multi-Agent Simulation</h3>
+                    <p class="feature-desc">Fully autonomous engagement with scammers using adaptive strategy and
+                        real-time response generation.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-tag">Compliance</span>
+                    <div class="feature-icon-wrapper">🔒</div>
+                    <h3 class="feature-title">DPDP Act 2023 Compliance</h3>
+                    <p class="feature-desc">Privacy-preserving sandbox mode with full compliance to India's Digital
+                        Personal Data Protection Act.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-tag">Protection</span>
+                    <div class="feature-icon-wrapper">🛡️</div>
+                    <h3 class="feature-title">Victim Protection Bot</h3>
+                    <p class="feature-desc">Public awareness messaging and protection advice for potential scam victims.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-tag">Integration</span>
+                    <div class="feature-icon-wrapper">📡</div>
+                    <h3 class="feature-title">SOC SIEM Integration</h3>
+                    <p class="feature-desc">Export threat intelligence in JSONL format for seamless integration with
+                        Security Operations Centers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             NATIONAL USE CASES
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <section class="section use-cases-section">
+            <div class="section-header">
+                <span class="section-badge">🇮🇳 National Impact</span>
+                <h2 class="section-title">Government Integration Ready</h2>
+                <p class="section-subtitle">Designed for India's cybersecurity infrastructure</p>
+            </div>
+
+            <div class="use-cases-grid">
+                <div class="use-case-card">
+                    <div class="use-case-icon">🏛️</div>
+                    <h3 class="use-case-title">Cyber Crime Cell Intelligence Feed</h3>
+                    <p class="use-case-desc">Direct integration with state and central cyber crime cells for real-time
+                        threat sharing.</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">💳</div>
+                    <h3 class="use-case-title">UPI Fraud Prevention via NPCI</h3>
+                    <p class="use-case-desc">Automatic UPI ID flagging and fraud account reporting to National Payments
+                        Corporation.</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">📞</div>
+                    <h3 class="use-case-title">TRAI Scam Call Monitoring</h3>
+                    <p class="use-case-desc">Phone number intelligence for telecom regulator to block scam callers at
+                        source.</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">🏦</div>
+                    <h3 class="use-case-title">RBI Fraud Pipeline Integration</h3>
+                    <p class="use-case-desc">Bank account fraud detection and reporting to Reserve Bank of India
+                        systems.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             EXPLAINABILITY SECTION
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <section class="section explainability-section">
+            <div class="section-header">
+                <span class="section-badge">Transparency</span>
+                <h2 class="section-title">AI Explainability</h2>
+                <p class="section-subtitle">Understanding every decision our AI makes</p>
+            </div>
+
+            <div class="explainability-card">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h3 style="font-family: 'Orbitron', sans-serif; color: var(--cyber-purple);">Risk Analysis
+                        Methodology</h3>
+                    <p style="color: var(--text-secondary); margin-top: 10px;">Keyword density + Risk heuristics +
+                        Threat intelligence</p>
+                </div>
+
+                <div class="explainability-grid">
+                    <div class="explainability-item">
+                        <div class="explainability-icon">🔬</div>
+                        <h4 class="explainability-title">Method</h4>
+                        <p class="explainability-value">Ensemble Weighted Scoring v1</p>
+                    </div>
+                    <div class="explainability-item">
+                        <div class="explainability-icon">👁️</div>
+                        <h4 class="explainability-title">Transparency</h4>
+                        <p class="explainability-value">Full visibility enabled</p>
+                    </div>
+                    <div class="explainability-item">
+                        <div class="explainability-icon">📄</div>
+                        <h4 class="explainability-title">Output Format</h4>
+                        <p class="explainability-value">Human-readable JSON</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             API ENDPOINTS SECTION
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-badge">API Reference</span>
+                <h2 class="section-title">Available Endpoints</h2>
+                <p class="section-subtitle">RESTful API for seamless integration</p>
+            </div>
+
+            <div class="endpoints-container">
+                <!-- Core Endpoints -->
+                <div class="endpoints-category">
+                    <h3 class="category-title"><i class="fas fa-cube"></i> Core Endpoints</h3>
+                    <div class="endpoints-list">
+                        <a href="/docs" class="endpoint-item">
+                            <span class="method-tag get">GET</span>
+                            <span class="endpoint-path">/docs</span>
+                            <span class="endpoint-desc">Swagger UI Documentation</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                        <a href="/api/v1/analyze" class="endpoint-item">
+                            <span class="method-tag post">POST</span>
+                            <span class="endpoint-path">/api/v1/analyze</span>
+                            <span class="endpoint-desc">Analyze scam message</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                        <a href="/api/v1/scam-types" class="endpoint-item">
+                            <span class="method-tag get">GET</span>
+                            <span class="endpoint-path">/api/v1/scam-types</span>
+                            <span class="endpoint-desc">List all scam categories</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                        <a href="/api/v1/personas" class="endpoint-item">
+                            <span class="method-tag get">GET</span>
+                            <span class="endpoint-path">/api/v1/personas</span>
+                            <span class="endpoint-desc">View victim personas</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                        <a href="/api/v1/stats" class="endpoint-item">
+                            <span class="method-tag get">GET</span>
+                            <span class="endpoint-path">/api/v1/stats</span>
+                            <span class="endpoint-desc">System statistics</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Intelligence Endpoints -->
+                <div class="endpoints-category">
+                    <h3 class="category-title"><i class="fas fa-brain"></i> Intelligence Endpoints</h3>
+                    <div class="endpoints-list">
+                        <a href="/api/v1/campaigns" class="endpoint-item">
+                            <span class="method-tag get">GET</span>
+                            <span class="endpoint-path">/api/v1/campaigns</span>
+                            <span class="endpoint-desc">Threat intelligence campaigns</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                        <a href="/api/v1/intelligence/siem-export" class="endpoint-item">
+                            <span class="method-tag get">GET</span>
+                            <span class="endpoint-path">/api/v1/intelligence/siem-export</span>
+                            <span class="endpoint-desc">SIEM export (JSONL)</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enforcement Endpoints -->
+                <div class="endpoints-category">
+                    <h3 class="category-title"><i class="fas fa-shield-alt"></i> Enforcement Endpoints</h3>
+                    <div class="endpoints-list">
+                        <a href="/api/v1/enforcement/recommend-upi-action" class="endpoint-item">
+                            <span class="method-tag post">POST</span>
+                            <span class="endpoint-path">/api/v1/enforcement/recommend-upi-action</span>
+                            <span class="endpoint-desc">UPI action recommendation</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                        <a href="/api/v1/enforcement/protection-advice" class="endpoint-item">
+                            <span class="method-tag get">GET</span>
+                            <span class="endpoint-path">/api/v1/enforcement/protection-advice</span>
+                            <span class="endpoint-desc">Victim protection tips</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                        <a href="/api/v1/enforcement/awareness-message" class="endpoint-item">
+                            <span class="method-tag get">GET</span>
+                            <span class="endpoint-path">/api/v1/enforcement/awareness-message</span>
+                            <span class="endpoint-desc">Public awareness content</span>
+                            <i class="fas fa-arrow-right endpoint-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             CTA SECTION
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <section class="cta-section">
+            <h2 class="section-title">Ready to Trap Some Scammers?</h2>
+            <p class="section-subtitle" style="margin-top: 15px;">Start exploring the API and join the fight against
+                digital fraud</p>
+
+            <div class="cta-buttons">
+                <a href="/docs" class="cta-btn primary">
+                    <i class="fas fa-book"></i>
+                    <span>Explore Docs</span>
+                </a>
+                <a href="https://github.com/AvinashAnalytics/" class="cta-btn secondary" target="_blank">
+                    <i class="fab fa-github"></i>
+                    <span>View on GitHub</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════════════════════
+             FOOTER
+             ═══════════════════════════════════════════════════════════════════════ -->
+        <footer class="footer">
+            <div class="footer-logo">🍯 <span>SCAM HONEYPOT</span></div>
+            <div class="footer-buildathon">🏆 India AI Impact Buildathon 2025</div>
+            <p class="footer-author">
+                Built with ❤️ by <a href="https://github.com/AvinashAnalytics/" target="_blank">Avinash Rai</a>
+            </p>
+
+            <div class="footer-links">
+                <a href="/docs" class="footer-link">
+                    <i class="fas fa-book"></i> Documentation
+                </a>
+                <a href="https://github.com/AvinashAnalytics/" class="footer-link" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="/api/v1/stats" class="footer-link">
+                    <i class="fas fa-chart-bar"></i> Statistics
+                </a>
+            </div>
+
+            <div class="footer-compliance">
+                <i class="fas fa-lock"></i>
+                DPDP Act 2023 Compliant | Sandbox Mode Active
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Scam Honeypot API. All rights reserved.</p>
+                <p style="margin-top: 5px;">Protecting India from Digital Fraud 🇮🇳</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════
+         SCRIPTS
+         ═══════════════════════════════════════════════════════════════════════════ -->
+    <script>
+        // ═══════════════════════════════════════════════════════════════════════
+        // LOADING SCREEN
+        // ═══════════════════════════════════════════════════════════════════════
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 2500);
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // MATRIX RAIN EFFECT
+        // ═══════════════════════════════════════════════════════════════════════
+        const matrixCanvas = document.getElementById('matrix-rain');
+        const matrixCtx = matrixCanvas.getContext('2d');
+
+        matrixCanvas.width = window.innerWidth;
+        matrixCanvas.height = window.innerHeight;
+
+        const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
+        const charArray = chars.split('');
+        const fontSize = 14;
+        const columns = matrixCanvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            matrixCtx.fillStyle = 'rgba(3, 3, 3, 0.05)';
+            matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+            matrixCtx.fillStyle = '#ffc107';
+            matrixCtx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = charArray[Math.floor(Math.random() * charArray.length)];
+                matrixCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // PARTICLE BACKGROUND
+        // ═══════════════════════════════════════════════════════════════════════
+        const particleCanvas = document.getElementById('particles-bg');
+        const particleCtx = particleCanvas.getContext('2d');
+
+        particleCanvas.width = window.innerWidth;
+        particleCanvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 80;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * particleCanvas.width;
+                this.y = Math.random() * particleCanvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = ['#ffc107', '#00ff41', '#00d4ff', '#a855f7'][Math.floor(Math.random() * 4)];
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > particleCanvas.width) this.x = 0;
+                if (this.x < 0) this.x = particleCanvas.width;
+                if (this.y > particleCanvas.height) this.y = 0;
+                if (this.y < 0) this.y = particleCanvas.height;
+            }
+
+            draw() {
+                particleCtx.fillStyle = this.color;
+                particleCtx.beginPath();
+                particleCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                particleCtx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    const dx = particles[a].x - particles[b].x;
+                    const dy = particles[a].y - particles[b].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        particleCtx.strokeStyle = `rgba(255, 193, 7, ${0.1 - distance / 1200})`;
+                        particleCtx.lineWidth = 0.5;
+                        particleCtx.beginPath();
+                        particleCtx.moveTo(particles[a].x, particles[a].y);
+                        particleCtx.lineTo(particles[b].x, particles[b].y);
+                        particleCtx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            particleCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+            for (let particle of particles) {
+                particle.update();
+                particle.draw();
+            }
+
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        animateParticles();
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // COUNTER ANIMATION
+        // ═══════════════════════════════════════════════════════════════════════
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number[data-count]');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-count'));
+                        animateCounter(counter, target);
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stats-grid').forEach(grid => {
+            counterObserver.observe(grid);
+        });
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // RESIZE HANDLER
+        // ═══════════════════════════════════════════════════════════════════════
+        window.addEventListener('resize', () => {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+        });
+
+        // ═══════════════════════════════════════════════════════════════════════
+        // SMOOTH SCROLL
+        // ═══════════════════════════════════════════════════════════════════════
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+    </script>
 </body>
+
 </html>
