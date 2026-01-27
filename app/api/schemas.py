@@ -114,6 +114,9 @@ class AnalyzeResponse(BaseModel):
     conversation: ConversationStrategy
     analysis: AnalysisDetails
     enforcement_actions: List[EnforcementAction] = []
+    telemetry: Optional[Dict[str, Any]] = None
+    agent_steps: Optional[List[str]] = None
+    adaptive_policy: Optional[Dict[str, Any]] = None
     metadata: Metadata
 
 class ScamTypeInfo(BaseModel):

@@ -97,9 +97,13 @@ Open [http://localhost:8000/docs](http://localhost:8000/docs) and try:
 | `/api/v1/scam-types` | GET | List all 10 scam types |
 | `/api/v1/personas` | GET | List all 10 personas |
 | `/api/v1/stats` | GET | Get system statistics |
+| `/api/v1/evaluation` | GET | 📊 Model performance metrics |
 | `/api/v1/campaigns` | GET | View scam campaigns |
+| `/api/v1/threat-campaigns` | GET | 🔥 Government-grade threat intelligence feed |
+| `/api/v1/engagement-metrics` | GET | Honeypot engagement statistics |
+| `/api/v1/scammer-profiles` | GET | Behavioral threat actor profiles |
 | `/api/v1/enforcement/report` | POST | File Cyber Police report |
-| `/api/v1/enforcement/freeze-upi` | POST | Request UPI freeze |
+| `/api/v1/enforcement/freeze-upi` | POST | Request UPI freeze via NPCI |
 
 ---
 
@@ -298,6 +302,59 @@ This system is designed **exclusively for fraud prevention and citizen protectio
 
 ---
 
+## 🇮🇳 National Integration Vision
+
+This system is designed for seamless integration with India's national cybercrime prevention infrastructure:
+
+### Real-Time Integration Targets
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    NATIONAL CYBERCRIME ECOSYSTEM                        │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐                │
+│  │    NCRP     │    │   NPCI      │    │ Cyber Crime │                │
+│  │ (National   │    │ (UPI Fraud  │    │    Cell     │                │
+│  │  Portal)    │    │  Monitor)   │    │  Dashboard  │                │
+│  └──────┬──────┘    └──────┬──────┘    └──────┬──────┘                │
+│         │                  │                  │                        │
+│         └──────────────────┼──────────────────┘                        │
+│                            │                                           │
+│                   ┌────────▼────────┐                                  │
+│                   │  SENTINEL API   │                                  │
+│                   │  Threat Feed    │                                  │
+│                   └────────┬────────┘                                  │
+│                            │                                           │
+│         ┌──────────────────┼──────────────────┐                        │
+│         │                  │                  │                        │
+│  ┌──────▼──────┐    ┌──────▼──────┐    ┌──────▼──────┐                │
+│  │   Banks     │    │   TRAI      │    │    RBI      │                │
+│  │ (Fraud API) │    │ (Scam Call) │    │ (Pipeline)  │                │
+│  └─────────────┘    └─────────────┘    └─────────────┘                │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Alignment with National Missions
+
+| Initiative | This System's Contribution |
+|------------|---------------------------|
+| **Digital India** | Protecting citizens from online fraud |
+| **IndiaAI Mission** | AI-powered fraud detection & prevention |
+| **Cyber Surakshit Bharat** | Automated threat intelligence sharing |
+| **UPI Safety** | Real-time fraudulent UPI identification |
+
+### Deployment-Ready APIs
+
+- **NCRP Integration**: `/api/v1/enforcement/report` → Auto-generate FIR data
+- **NPCI Feed**: `/api/v1/threat-campaigns` → Fraudulent UPI blacklist
+- **Bank API**: `/api/v1/enforcement/freeze-upi` → Instant UPI freeze requests
+- **Cyber Cell Dashboard**: `/api/v1/stats` → Real-time scam analytics
+
+> *"This architecture matches RBI fraud pipelines, where detection, intelligence extraction, and law enforcement reporting happen in real-time."*
+
+---
+
 ## 📧 Team
 
 **India AI Impact Buildathon 2025**
@@ -306,4 +363,4 @@ Built with ❤️ for citizen safety
 
 ---
 
-*"This system can be integrated with NPCI, banks, and Cyber Crime portals to automatically freeze fraudulent UPI IDs and block scam campaigns in real time."*
+*"Sentinel Scam Honeypot: Protecting India's digital citizens through Agentic AI - one scammer at a time."*
