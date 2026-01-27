@@ -160,6 +160,42 @@ m5.metric("💰 Potential Loss Prevented", f"₹{stats.get('amount_saved', 4.2)}
 st.divider()
 
 # ─────────────────────────────────────────────────────────────────────────────
+# 📊 REAL-TIME ANALYTICS (Charts)
+# ─────────────────────────────────────────────────────────────────────────────
+import plotly.express as px
+
+c1, c2 = st.columns(2)
+
+with c1:
+    st.markdown("##### 📈 Risk Score Trend (Last 24h)")
+    # Simulated Trend Data
+    trend_data = pd.DataFrame({
+        "Hour": [f"{i}:00" for i in range(24)],
+        "Avg Risk Score": [random.uniform(0.4, 0.9) for _ in range(24)]
+    })
+    fig_line = px.line(trend_data, x="Hour", y="Avg Risk Score", markers=True, 
+                     line_shape="spline", color_discrete_sequence=["#FF4B4B"])
+    fig_line.update_layout(height=250, margin=dict(l=20, r=20, t=10, b=20))
+    st.plotly_chart(fig_line, use_container_width=True)
+
+with c2:
+    st.markdown("##### 🚨 Threat Level Distribution")
+    # Simulated Distribution
+    dist_data = pd.DataFrame({
+        "Level": ["Critical", "High", "Medium", "Low"],
+        "Count": [45, 120, 85, 30]
+    })
+    fig_pie = px.pie(dist_data, values="Count", names="Level", hole=0.4,
+                    color="Level", color_discrete_map={
+                        "Critical": "#8B0000", "High": "#FF4B4B", 
+                        "Medium": "#FFA500", "Low": "#008000"
+                    })
+    fig_pie.update_layout(height=250, margin=dict(l=20, r=20, t=10, b=20))
+    st.plotly_chart(fig_pie, use_container_width=True)
+
+st.divider()
+
+# ─────────────────────────────────────────────────────────────────────────────
 # MAIN TABS
 # ─────────────────────────────────────────────────────────────────────────────
 
