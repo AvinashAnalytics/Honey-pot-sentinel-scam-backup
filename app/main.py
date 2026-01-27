@@ -36,10 +36,46 @@ setup_logging()
 # LIFESPAN CONTEXT MANAGER
 # ─────────────────────────────────────────────────────────────────────────────
 
+BANNER = """
+    ██╗  ██╗ ██████╗ ███╗   ██╗███████╗██╗   ██╗██████╗  ██████╗ ████████╗
+    ██║  ██║██╔═══██╗████╗  ██║██╔════╝╚██╗ ██╔╝██╔══██╗██╔═══██╗╚══██╔══╝
+    ███████║██║   ██║██╔██╗ ██║█████╗   ╚████╔╝ ██████╔╝██║   ██║   ██║   
+    ██╔══██║██║   ██║██║╚██╗██║██╔══╝    ╚██╔╝  ██╔═══╝ ██║   ██║   ██║   
+    ██║  ██║╚██████╔╝██║ ╚████║███████╗   ██║   ██║     ╚██████╔╝   ██║   
+    ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝╚══════╝   ╚═╝   ╚═╝      ╚═════╝    ╚═╝   
+
+                    🍯 Agentic AI Scam Honeypot System
+                    
+    ╔═══════════════════════════════════════════════════════════════════╗
+    ║                                                                   ║
+    ║   🎯 MISSION: Turn the tables on scammers using AI               ║
+    ║                                                                   ║
+    ║   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ║
+    ║   │  🎭 PERSONAS    │  │  🔍 DETECTION   │  │  🧠 INTEL       │  ║
+    ║   │  10 Realistic   │  │  10 Scam Types  │  │  UPI/Phone/Bank │  ║
+    ║   │  Indian Victims │  │  Hybrid AI+ML   │  │  Extraction     │  ║
+    ║   └─────────────────┘  └─────────────────┘  └─────────────────┘  ║
+    ║                                                                   ║
+    ║   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ║
+    ║   │  📊 RISK        │  │  🔗 CAMPAIGNS   │  │  🚔 REPORTING   │  ║
+    ║   │  Scoring with   │  │  Threat Intel   │  │  Law Enforce    │  ║
+    ║   │  Explainability │  │  Clustering     │  │  Integration    │  ║
+    ║   └─────────────────┘  └─────────────────┘  └─────────────────┘  ║
+    ║                                                                   ║
+    ╠═══════════════════════════════════════════════════════════════════╣
+    ║         🏆 INDIA AI IMPACT BUILDATHON 2026                ║
+    ╚═══════════════════════════════════════════════════════════════════╝
+    
+    Author  : AVINASH RAI
+    GITHUB  : https://github.com/AvinashAnalytics/
+    License : MIT
+    Python  : 3.10+
+"""
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan handler."""
-    # Startup
+    print(BANNER)
     print("🍯 Starting Scam Honeypot API...")
     await orchestrator.initialize()
     print("✅ Honeypot system initialized")
@@ -119,7 +155,7 @@ async def root():
         "message": "🍯 Scam Honeypot API",
         "description": "Agentic AI Honeypot for Scam Detection & Intelligence Extraction",
         "version": settings.VERSION,
-        "buildathon": "India AI Impact Buildathon 2025",
+        "buildathon": "India AI Impact Buildathon 2026",
         "ai_engine": {
             "architecture": "Multi-Agent Orchestrator",
             "agents": ["ScamDetector", "PersonaEngine", "IntelExtractor", "AdaptiveStrategy", "ThreatEngine", "RiskScorer"],
@@ -142,17 +178,21 @@ async def root():
             "10 believable personas",
             "Threat intelligence clustering",
             "Risk scoring with explainability",
-            "Law enforcement API simulation"
+            "Autonomous Multi-Agent Simulation",
+            "DPDP Act 2023 Compliance (Sandbox Mode)",
+            "Victim Protection & Public Awareness Bot",
+            "SOC SIEM Integration (JSONL Export)"
         ],
         "endpoints": {
             "analyze": "/api/v1/analyze (POST)",
             "scam_types": "/api/v1/scam-types (GET)",
             "personas": "/api/v1/personas (GET)",
             "stats": "/api/v1/stats (GET)",
-            "evaluation": "/api/v1/evaluation (GET)",
             "campaigns": "/api/v1/campaigns (GET)",
-            "report": "/api/v1/enforcement/report (POST)",
-            "freeze_upi": "/api/v1/enforcement/freeze-upi (POST)",
+            "recommend_upi_action": "/api/v1/enforcement/recommend-upi-action (POST)",
+            "protection_advice": "/api/v1/enforcement/protection-advice (GET)",
+            "awareness_message": "/api/v1/enforcement/awareness-message (GET)",
+            "siem_export": "/api/v1/intelligence/siem-export (GET)",
             "docs": "/docs"
         }
     }
