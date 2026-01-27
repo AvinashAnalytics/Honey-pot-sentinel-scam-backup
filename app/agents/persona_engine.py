@@ -380,7 +380,11 @@ class PersonaEngine:
         # 🔥 Dynamic Profile Injection (Realism)
         from app.decoys.victim_profiles import profile_generator
         selected_persona = PERSONAS[persona_name].copy()
-        selected_persona["victim_profile"] = profile_generator.generate_profile()
+        
+        # Generate profile and overwrite static identity for consistency
+        profile = profile_generator.generate_profile()
+        selected_persona["victim_profile"] = profile
+        selected_persona["name"] = profile["name"]  # Ensure Name matches UPI/Bank details
         
         return selected_persona
     
