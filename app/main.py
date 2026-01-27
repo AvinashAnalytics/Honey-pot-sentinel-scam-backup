@@ -19,7 +19,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.responses import JSONResponse, HTMLResponse, Response
 from fastapi.templating import Jinja2Templates
 import time
 import os
@@ -147,6 +147,15 @@ async def add_process_time_header(request: Request, call_next):
     process_time = time.time() - start_time
     response.headers["X-Process-Time"] = str(round(process_time * 1000, 2))
     return response
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    """Return honey emoji as favicon."""
+    return Response(
+        content="\U0001F36F", 
+        media_type="image/x-icon"
+    )
 
 
 # ─────────────────────────────────────────────────────────────────────────────

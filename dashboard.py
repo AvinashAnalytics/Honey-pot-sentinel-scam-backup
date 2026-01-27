@@ -18,6 +18,7 @@ import json
 import time
 import pandas as pd
 import random
+import os
 from datetime import datetime
 
 # Page config
@@ -29,7 +30,8 @@ st.set_page_config(
 )
 
 # APIs
-API_URL = "http://localhost:8000"
+# Use environment variable for deployment (e.g. Hugging Face Space URL)
+API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 # Custom CSS for Government Look
 st.markdown("""

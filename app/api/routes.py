@@ -545,8 +545,8 @@ async def generate_decoy_assets():
     }
 
 
-@api_router.get("/evaluation")
-async def get_evaluation_metrics():
+@api_router.get("/evaluation-summary")
+async def get_evaluation_summary():
     """
     🔥 Research Metrics for Hackathon Evaluation.
     
