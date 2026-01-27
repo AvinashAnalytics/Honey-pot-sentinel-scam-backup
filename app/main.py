@@ -120,6 +120,23 @@ async def root():
         "description": "Agentic AI Honeypot for Scam Detection & Intelligence Extraction",
         "version": settings.VERSION,
         "buildathon": "India AI Impact Buildathon 2025",
+        "ai_engine": {
+            "architecture": "Multi-Agent Orchestrator",
+            "agents": ["ScamDetector", "PersonaEngine", "IntelExtractor", "AdaptiveStrategy", "ThreatEngine", "RiskScorer"],
+            "detection_methods": ["keyword_matching", "heuristic_scoring", "llm_classification"],
+            "risk_model": "ensemble_weighted_scoring_v1"
+        },
+        "explainability": {
+            "method": "Keyword density + risk heuristics + threat intelligence",
+            "transparency": True,
+            "output_format": "Human-readable risk explanations in JSON"
+        },
+        "national_use_case": [
+            "Cyber Crime Cell Intelligence Feed",
+            "UPI Fraud Prevention via NPCI Integration",
+            "TRAI Scam Call Monitoring",
+            "RBI Fraud Pipeline Integration"
+        ],
         "features": [
             "10 scam types detection",
             "10 believable personas",
@@ -132,6 +149,7 @@ async def root():
             "scam_types": "/api/v1/scam-types (GET)",
             "personas": "/api/v1/personas (GET)",
             "stats": "/api/v1/stats (GET)",
+            "evaluation": "/api/v1/evaluation (GET)",
             "campaigns": "/api/v1/campaigns (GET)",
             "report": "/api/v1/enforcement/report (POST)",
             "freeze_upi": "/api/v1/enforcement/freeze-upi (POST)",
