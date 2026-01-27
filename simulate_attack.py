@@ -70,10 +70,9 @@ async def red_agent_turn(llm, history, last_reply):
         history="\n".join(history[-3:]),
         last_reply=last_reply
     )
-    
     try:
         if llm:
-            msg = await llm.generate_text(prompt, max_tokens=60)
+            msg = await llm.generate(prompt, max_tokens=60)
             msg = msg.strip('"')
         else:
             raise Exception("No LLM")
@@ -120,9 +119,9 @@ def blue_agent_response(message):
         print(f"  ├── {Colors.CYAN}Analyze:{Colors.END} Risk Score calculated at {Colors.BOLD}{risk:.2f}{Colors.END}")
         
         # Show XAI
-        if "explanation" in data and data["explanation"]:
+        if "risk_explanation" in data and data["risk_explanation"]:
             # Handle list or string
-            expls = data['explanation'] if isinstance(data['explanation'], list) else [data['explanation']]
+            expls = data['risk_explanation'] if isinstance(data['risk_explanation'], list) else [data['risk_explanation']]
             for exp in expls[:2]: 
                 print(f"  │   └── ⚠️ {exp}")
                 
