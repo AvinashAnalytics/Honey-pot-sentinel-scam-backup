@@ -23,6 +23,7 @@ from app.agents.orchestrator import orchestrator
 from app.agents.scam_detector import SCAM_DATABASE
 from app.agents.persona_engine import PERSONAS
 from app.intelligence.telemetry import telemetry_collector
+from app.intelligence.honeytokens import honeytoken_manager
 from app.config import settings
 
 
@@ -489,6 +490,20 @@ async def list_reports():
     return {
         "status": "success",
         "reports": orchestrator.police_api.get_all_reports()
+    }
+
+
+@api_router.get("/decoys/generate")
+async def generate_decoy_assets():
+    """
+    🔥 Generate Fresh Honeytokens (Decoy Credentials).
+    
+    Used by personas to share fake info with scammers.
+    """
+    return {
+        "fake_bank_login": honeytoken_manager.generate_fake_bank_credentials(),
+        "fake_upi": honeytoken_manager.generate_fake_upi(),
+        "decoy_portal": honeytoken_manager.get_decoy_system_portal()
     }
 
 
