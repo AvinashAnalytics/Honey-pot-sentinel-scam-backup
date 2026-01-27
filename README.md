@@ -258,6 +258,46 @@ docker run -p 7860:7860 scam-honeypot
 
 ---
 
+## 🧠 AI/ML Methodology
+
+### Hybrid Detection Architecture
+- **Keyword-based Feature Extraction**: Pattern matching with weighted scoring
+- **LLM Classification**: Groq/OpenRouter inference for semantic understanding
+- **Ensemble Scoring**: Multi-factor weighted model (confidence: 0.20, urgency: 0.15, payment: 0.25, pattern: 0.20, intel: 0.20)
+- **Trust Score Evolution**: Stateful agent with phase-based memory
+
+### Explainability (XAI)
+Every decision includes human-readable explanations:
+- 🔍 "Detected 3 scam keywords: lottery, prize, crore"
+- ⚡ "Urgency tactics detected: immediately, now"
+- 🚨 "HIGH RISK: Verified scam pattern"
+
+---
+
+## ⚖️ Ethics & Responsible AI
+
+### Disclaimer
+This system is designed **exclusively for fraud prevention and citizen protection**. It is intended to:
+
+✅ **Protect citizens** from financial fraud  
+✅ **Assist law enforcement** in identifying scam operations  
+✅ **Extract intelligence** to prevent future scams  
+✅ **Waste scammer time** to reduce successful fraud attempts  
+
+### Ethical Guidelines
+- No real personal data is collected or stored
+- All intelligence is used solely for fraud prevention
+- System operates within legal boundaries
+- Designed for integration with authorized agencies (NPCI, Cyber Crime)
+
+### Privacy Commitment
+- Messages are processed in-memory only
+- No persistent storage of user data
+- TTL-based automatic cleanup
+- No third-party data sharing
+
+---
+
 ## 📧 Team
 
 **India AI Impact Buildathon 2025**
