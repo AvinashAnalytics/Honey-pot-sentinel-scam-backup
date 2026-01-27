@@ -118,6 +118,7 @@ class AnalyzeResponse(BaseModel):
     enforcement_actions: List[EnforcementAction] = []
     telemetry: Optional[Dict[str, Any]] = None
     agent_steps: Optional[List[str]] = None
+    agentic_steps: Optional[List[str]] = None  # 🔥 Agentic AI Steps
     adaptive_policy: Optional[Dict[str, Any]] = None
     metadata: Metadata
 
