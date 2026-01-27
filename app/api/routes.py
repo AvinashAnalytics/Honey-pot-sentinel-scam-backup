@@ -533,4 +533,17 @@ async def get_evaluation_metrics():
     }
 
 
+@api_router.get("/threat-graph")
+async def get_threat_knowledge_graph():
+    """
+    🔥 CTI Knowledge Graph for Network Visualization.
+    
+    Returns nodes and links for Force-Directed Graph.
+    """
+    if not orchestrator.campaign_tracker:
+        # Fallback empty graph
+        return {"nodes": [], "links": []}
+    return orchestrator.campaign_tracker.get_knowledge_graph()
+
+
 __all__ = ["api_router", "enforcement_router"]
