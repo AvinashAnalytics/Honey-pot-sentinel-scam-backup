@@ -19,8 +19,10 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.templating import Jinja2Templates
 import time
+import os
 
 from app.config import settings
 from app.agents.orchestrator import orchestrator
@@ -30,6 +32,9 @@ from app.utils.logger import setup_logging
 
 # Setup logging
 setup_logging()
+
+# Setup templates
+templates = Jinja2Templates(directory="app/templates")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -148,72 +153,13 @@ async def add_process_time_header(request: Request, call_next):
 # CORE ENDPOINTS
 # ─────────────────────────────────────────────────────────────────────────────
 
-from fastapi.responses import HTMLResponse
-
 @app.get("/", response_class=HTMLResponse, tags=["Info"])
-async def root():
+async def root(request: Request):
     """Hacker-themed landing page with ASCII banner."""
-    html_content = f"""
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <title>Sentinel Scam Honeypot</title>
-        <style>
-            body {{
-                background-color: #0c0c0c;
-                color: #00ff41;
-                font-family: 'Courier New', Courier, monospace;
-                padding: 40px;
-                line-height: 1.5;
-            }}
-            pre {{
-                font-size: 14px;
-                color: #ff4b4b;
-                text-shadow: 0 0 5px #ff4b4b;
-            }}
-            .container {{
-                max-width: 900px;
-                margin: auto;
-            }}
-            .metadata {{
-                background: #1a1a1a;
-                padding: 20px;
-                border-radius: 8px;
-                border: 1px solid #333;
-                color: #fff;
-            }}
-            .key {{ color: #00ff41; font-weight: bold; }}
-            .value {{ color: #00d2ff; }}
-            h2 {{ border-bottom: 2px solid #00ff41; padding-bottom: 5px; }}
-            a {{ color: #ffeb3b; text-decoration: none; }}
-            a:hover {{ text-decoration: underline; }}
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <pre>{BANNER}</pre>
-            <div class="metadata">
-                <h2>🚀 MISSION STATUS: OPERATIONAL</h2>
-                <p><span class="key">Description:</span> <span class="value">Agentic AI Honeypot for Scam Detection & Intelligence Extraction</span></p>
-                <p><span class="key">Version:</span> <span class="value">{settings.VERSION}</span></p>
-                <p><span class="key">System Architecture:</span> <span class="value">Multi-Agent Orchestrator</span></p>
-                <p><span class="key">Compliance:</span> <span class="value">DPDP Act 2023 (Sandbox Mode Active)</span></p>
-                
-                <h3>📍 EXPLORE ENDPOINTS</h3>
-                <ul>
-                    <li><a href="/docs">Swagger Documentation (/docs)</a></li>
-                    <li><a href="/api/v1/stats">System Statistics (/stats)</a></li>
-                    <li><a href="/api/v1/campaigns">Threat Intelligence Feed (/campaigns)</a></li>
-                </ul>
-                <p style="text-align: center; color: #888; font-size: 12px; margin-top: 20px;">
-                    Built for India AI Impact Buildathon 2025
-                </p>
-            </div>
-        </div>
-    </body>
-    </html>
-    """
-    return HTMLResponse(content=html_content)
+    return templates.TemplateResponse(
+        "index.html", 
+        {"request": request, "banner": BANNER, "version": settings.VERSION}
+    )
 
 
 @app.get("/api/v1/info", tags=["Info"])
