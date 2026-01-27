@@ -196,6 +196,55 @@ with c2:
 st.divider()
 
 # ─────────────────────────────────────────────────────────────────────────────
+# 🛡️ PROTECTION & AWARENESS (NEW)
+# ─────────────────────────────────────────────────────────────────────────────
+from app.enforcement.awareness import protection_module, awareness_bot
+
+st.markdown("### 🛡️ Victim Protection & Awareness Bot")
+ac1, ac2 = st.columns(2)
+
+with ac1:
+    st.markdown("##### 🏘️ Public Awareness (Hindi/Tamil)")
+    lang = st.selectbox("Choose Language", ["English", "Hindi", "Tamil"])
+    msg = awareness_bot.generate_message(lang)
+    st.info(f"**Broadcast Message:**\n\n{msg}")
+
+with ac2:
+    st.markdown("##### 👮 Victim Safety Advice")
+    advice = protection_module.get_advice()
+    st.success(f"**Advice to Citizen:**\n\n{advice}")
+
+st.divider()
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 🕸️ ATTACK GRAPH (Entity Relationships)
+# ─────────────────────────────────────────────────────────────────────────────
+st.markdown("### 🕸️ Scammer Entity Relationship Graph")
+# Simulated Entity Data for Graph
+import plotly.graph_objects as go
+
+# Nodes: Scam Case -> Phone -> UPI
+# In a real app, these would come from Threat Intelligence clusters
+nodes = ["Scam_Cluster_1", "9876543210", "fraud@ybl", "attacker_ip_112", "upi_freeze_rec"]
+edges = [("Scam_Cluster_1", "9876543210"), ("Scam_Cluster_1", "fraud@ybl"), 
+         ("9876543210", "attacker_ip_112"), ("fraud@ybl", "upi_freeze_rec")]
+
+# Create a simple Scatter plot representing the graph
+fig_graph = go.Figure()
+for i, (start, end) in enumerate(edges):
+    fig_graph.add_trace(go.Scatter(x=[random.random(), random.random()], y=[random.random(), random.random()],
+                                 mode='lines+markers+text', text=[start, end], textposition="top center",
+                                 marker=dict(size=12, color="#FF4B4B"), line=dict(color="#FF4B4B", width=2)))
+
+fig_graph.update_layout(showlegend=False, height=300, margin=dict(l=10, r=10, t=10, b=10),
+                       xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+                       yaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+                       plot_bgcolor='rgba(0,0,0,0)')
+st.plotly_chart(fig_graph, use_container_width=True)
+
+st.divider()
+
+# ─────────────────────────────────────────────────────────────────────────────
 # MAIN TABS
 # ─────────────────────────────────────────────────────────────────────────────
 

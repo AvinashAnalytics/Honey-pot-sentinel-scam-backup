@@ -5,7 +5,7 @@
 
 """API Routes for the Scam Honeypot System."""
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 from typing import Optional
 from datetime import datetime
 
@@ -499,6 +499,36 @@ async def list_reports():
         "status": "success",
         "reports": orchestrator.police_api.get_all_reports()
     }
+
+# 🔥 VICTIM PROTECTION & awareness (NEW)
+from app.enforcement.awareness import protection_module, awareness_bot
+
+@enforcement_router.get("/protection-advice")
+async def get_protection_advice(scam_type: str = "general"):
+    """Get targeted safety advice for potential victims."""
+    return {
+        "status": "success",
+        "scam_type": scam_type,
+        "advice": protection_module.get_advice(scam_type)
+    }
+
+@enforcement_router.get("/awareness-message")
+async def get_awareness_message(language: str = "english"):
+    """Generate a public awareness message in Hindi, Tamil, or English."""
+    return {
+        "status": "success",
+        "language": language,
+        "message": awareness_bot.generate_message(language)
+    }
+
+# 🔥 SOC SIEM EXPORT (NEW)
+from app.intelligence.telemetry import telemetry_collector
+
+@api_router.get("/intelligence/siem-export")
+async def export_siem_logs():
+    """Export threat telemetry in SIEM-compatible JSONL format."""
+    log_data = telemetry_collector.get_siem_export()
+    return Response(content=log_data, media_type="application/x-jsonlines")
 
 
 @api_router.get("/decoys/generate")

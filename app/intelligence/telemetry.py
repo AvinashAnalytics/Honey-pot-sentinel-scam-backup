@@ -186,5 +186,23 @@ class TelemetryCollector:
             "top_devices": dict(self.device_counter.most_common(5))
         }
 
+    def get_siem_export(self) -> str:
+        """Export all telemetry data in SIEM-compatible JSONL format."""
+        import json
+        lines = []
+        for ip, data in self.tracked_ips.items():
+            entry = {
+                "timestamp": data.get("last_seen", datetime.utcnow().isoformat()),
+                "event": "THREAT_TELEMETRY",
+                "source_ip": ip,
+                "geo": data.get("geo_cache", {}),
+                "device": data.get("device_cache", {}),
+                "scam_types_detected": list(set(data.get("scam_types", []))),
+                "intelligence_count": len(data.get("intelligence", [])),
+                "risk_score": self._calculate_real_risk(data.get("geo_cache", {}), data.get("device_cache", {}), data.get("request_count", 0))
+            }
+            lines.append(json.dumps(entry))
+        return "\n".join(lines)
+
 # Global instance
 telemetry_collector = TelemetryCollector()
