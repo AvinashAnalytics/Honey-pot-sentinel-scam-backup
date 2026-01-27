@@ -31,7 +31,7 @@ structlog==24.1.0
 # Dashboard
 streamlit==1.31.0
 plotly==5.18.0
-requests==2.31.0
+# requests is already included above
 
 # Optional: Future Enhancements
 # redis==5.0.1

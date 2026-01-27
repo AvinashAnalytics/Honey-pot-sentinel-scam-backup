@@ -40,6 +40,24 @@ class GUVIHandler:
         session_id = request.sessionId
         scammer_text = request.message.text
         
+        # 🔥 MAJOR FIX: Inject GUVI history into our memory for multi-turn context
+        # This ensures the AI can adapt based on previous conversation turns
+        if request.conversationHistory:
+            from app.core.memory import memory_store
+            conv = memory_store.get_or_create(session_id)
+            # Populate history from GUVI if our memory is empty for this session
+            if len(conv.get("history", [])) == 0:
+                for msg in request.conversationHistory:
+                    is_scammer = msg.sender == "scammer"
+                    conv["history"].append({
+                        "turn": len(conv["history"]) + 1,
+                        "scammer_message": msg.text if is_scammer else "",
+                        "honeypot_response": msg.text if not is_scammer else "",
+                        "timestamp": msg.timestamp or "",
+                        "phase": "hook"
+                    })
+                conv["message_count"] = len(conv["history"])
+        
         # 2. Process via Orchestrator
         # We pass the GUVI sessionId as our conversation_id to maintain consistency
         result = await orchestrator.process_message(
