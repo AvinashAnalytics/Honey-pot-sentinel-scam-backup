@@ -181,6 +181,10 @@ async def health_check():
 app.include_router(api_router)
 app.include_router(enforcement_router)
 
+# 🔥 DECOY SYSTEM (REAL HONEYPOT ASSETS)
+from app.decoys.fake_endpoints import router as decoy_router
+app.include_router(decoy_router)
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # ERROR HANDLERS
