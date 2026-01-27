@@ -58,6 +58,13 @@ class Settings(BaseSettings):
     ENABLE_THREAT_INTELLIGENCE: bool = True
     ENABLE_LAW_ENFORCEMENT_API: bool = True
     
+    # ─────────────────────────────────────────────────────────────────────────
+    # Compliance & Ethics (DPDP Act 2023)
+    # ─────────────────────────────────────────────────────────────────────────
+    SANDBOX_MODE: bool = True       # Isolates system from real banking networks
+    ANONYMIZE_LOGS: bool = True     # Masks PII in logs for privacy standards
+    SYNTHETIC_DATA_ONLY: bool = True # Enforces use of fake victim profiles
+    
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"

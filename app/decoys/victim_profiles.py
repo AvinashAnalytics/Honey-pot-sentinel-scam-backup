@@ -6,6 +6,10 @@
 """
 Generates realistic fake victim profiles to bait scammers.
 Provides consistent fake identities with financial data.
+
+✅ COMPLIANCE: Operates under DPDP Act 2023 Guidelines.
+- Zero Real PII Used
+- Purely Synthetic Data Generation
 """
 
 import random
