@@ -228,6 +228,7 @@ dashboard.py          # 📊 Streamlit UI
 | Multi-turn memory | ❌ | ✅ |
 | Adaptive strategy agent | ❌ | ✅ |
 | Threat intelligence | ❌ | ✅ |
+| **Decoy Assets** | ❌ | ✅ (Fake Bank/UPI) |
 | Campaign clustering | ❌ | ✅ |
 | Risk scoring | ❌ | ✅ |
 | Police reporting | ❌ | ✅ |
