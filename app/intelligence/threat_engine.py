@@ -247,11 +247,16 @@ class ThreatIntelligenceEngine:
     def _get_ttps(self, scam_type: str) -> List[str]:
         """Get Tactics, Techniques, and Procedures."""
         ttps = {
-            "lottery_scam": ["T1566.001 - Phishing", "T1204 - User Execution", "Urgency Creation"],
-            "job_scam": ["T1566.003 - Spear-phishing", "T1204 - Social Engineering", "Fee Collection"],
-            "banking_scam": ["T1078 - Credential Access", "T1566 - Phishing", "OTP Interception"],
-            "investment_scam": ["T1204 - User Execution", "Ponzi Scheme", "FOMO Exploitation"],
-            "government_scam": ["T1036 - Masquerading", "Authority Impersonation", "Fear Tactics"],
+            "lottery_scam": ["T1566 - Phishing", "T1204 - User Execution"],
+            "job_scam": ["T1566.003 - Spear-phishing", "T1059 - Command/Scripting Interpreter"],
+            "banking_scam": ["T1056 - Input Capture", "T1598 - Phishing for Information"],
+            "investment_scam": ["T1598 - Phishing for Information", "T1204 - User Execution"],
+            "government_scam": ["T1036 - Masquerading", "T1566 - Phishing"],
+            "tech_support_scam": ["T1218 - System Binary Proxy Execution", "T1566 - Phishing"],
+            "romance_scam": ["T1598.003 - Spearphishing Link", "T1566 - Phishing"],
+            "delivery_scam": ["T1566 - Phishing", "T1078 - Valid Accounts"],
+            "loan_scam": ["T1566 - Phishing", "T1056 - Input Capture"],
+            "crypto_scam": ["T1598 - Phishing for Information", "T1059 - Command/Scripting"]
         }
         return ttps.get(scam_type, ["Unknown TTP"])
     
