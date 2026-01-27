@@ -158,6 +158,15 @@ async def favicon():
     )
 
 
+@app.get("/apple-touch-icon{path:path}.png", include_in_schema=False)
+async def apple_touch_icon():
+    """Handle apple touch icon requests to avoid 404s."""
+    return Response(
+        content="\U0001F36F", 
+        media_type="image/png"
+    )
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # CORE ENDPOINTS
 # ─────────────────────────────────────────────────────────────────────────────
